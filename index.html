@@ -3,235 +3,237 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOTALLY REAL™ | Luxury Estates</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOTALLY REAL™ — Luxury Villas</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
-:root{--gold:#d8b66f;--cream:#f3e8ce;--black:#090a09;--panel:#121411;--muted:#92938a}
-*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{--gold:#d8b66a;--dark:#090909;--panel:#151515;--muted:#999}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--black);color:#f5f1e8;font-family:'DM Sans',sans-serif}
+body{background:var(--dark);color:white;font-family:'DM Sans',sans-serif}
 button{font:inherit;cursor:pointer}
-a{color:inherit;text-decoration:none}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #ffffff16;background:#090a09ee;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.logo{font-family:'Playfair Display',serif;font-size:23px;letter-spacing:3px;color:var(--gold)}
-.logo span{font-family:'DM Sans';font-size:9px;letter-spacing:4px;display:block;color:#aaa;margin-top:3px}
-.navlinks{display:flex;gap:30px;font-size:12px;letter-spacing:1px;color:#c5c3ba}
-.navlinks a:hover{color:var(--gold)}
-.cart{border:1px solid #b89a5c66;padding:11px 17px;border-radius:4px;color:var(--gold);background:#d8b66f0c}
-.hero{min-height:650px;position:relative;display:flex;align-items:center;padding:80px 9%;overflow:hidden;background:linear-gradient(90deg,#080a09 0%,#080a09dd 36%,#080a0940 100%),url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--black))}
-.hero-content{position:relative;z-index:1;max-width:620px}
-.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(54px,8vw,100px);font-weight:400;line-height:.98;margin:24px 0}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#c4c3bb;line-height:1.9;font-size:14px;max-width:450px}
-.primary{display:inline-block;background:var(--gold);color:#17140d;padding:16px 27px;border:0;margin-top:24px;font-size:11px;letter-spacing:2px;font-weight:800;transition:.25s}
-.primary:hover{background:#f0d79f;transform:translateY(-3px)}
-.hero-note{margin-top:30px;color:#8e8d83;font-size:9px;letter-spacing:2px}
-.section{padding:90px 7%}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:35px;gap:20px}
-.section-head h2{font-family:'Playfair Display',serif;font-size:43px;font-weight:400;margin:12px 0 0}
-.section-head p{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{background:var(--panel);border:1px solid #ffffff12;overflow:hidden;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:#c8a55d77}
-.photo{height:245px;position:relative;overflow:hidden;background:#222}
-.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.card:hover .photo img{transform:scale(1.06)}
-.tag{position:absolute;top:15px;left:15px;background:#0b0d0bdc;color:var(--gold);padding:8px 11px;font-size:9px;letter-spacing:2px}
-.card-body{padding:22px}
-.card-body h3{font-family:'Playfair Display',serif;font-weight:400;font-size:25px;margin:0 0 8px}
-.location{font-size:11px;color:#92938a}
-.details{display:flex;gap:18px;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;padding:15px 0;margin:18px 0;color:#b9b8af;font-size:10px}
-.price{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold)}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.add{background:transparent;border:1px solid #c8a55d88;color:var(--gold);padding:12px 15px;font-size:10px;letter-spacing:1px}
-.add:hover{background:var(--gold);color:#111}
-.banner{margin:0 7% 90px;padding:60px 7%;border:1px solid #b99a5c55;background:linear-gradient(100deg,#181710,#10120f);display:flex;align-items:center;justify-content:space-between;gap:30px}
-.banner h2{font-family:'Playfair Display',serif;font-size:37px;font-weight:400;margin:0 0 10px}
-.banner p{color:var(--muted);font-size:12px}
-.banner .primary{margin:0;white-space:nowrap}
-footer{padding:35px 7%;border-top:1px solid #ffffff16;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px;letter-spacing:1px}
-footer strong{color:var(--gold);font-family:'Playfair Display';font-size:17px;font-weight:400}
-.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}
-.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#11140f;border:1px solid #c8a55d88;padding:30px;position:relative}
-.modal h2{font-family:'Playfair Display',serif;font-size:35px;font-weight:400;margin:10px 0}
-.modal p{color:#aaa;font-size:12px;line-height:1.7}
-.close{position:absolute;right:18px;top:18px;background:none;border:0;color:#aaa;font-size:23px}
-.cart-item{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #ffffff18;font-size:12px}
-.remove{background:none;border:0;color:#c98c76;font-size:10px}
-.total{display:flex;justify-content:space-between;color:var(--gold);font-family:'Playfair Display';font-size:23px;margin-top:24px}
-.checkout{width:100%;margin-top:22px}
-.empty{text-align:center;padding:35px;color:#777}
-#sike{z-index:50;background:#080908}
-.sike-content{text-align:center;padding:25px;animation:pop .5s ease}
-.sike-content .big{font-size:clamp(75px,18vw,180px);font-weight:800;letter-spacing:-10px;color:var(--gold);line-height:1;text-shadow:0 0 50px #d8b66f55}
-.sike-content h2{font-family:'Playfair Display';font-size:clamp(30px,6vw,55px);font-weight:400;margin:20px 0}
-.sike-content p{color:#999;font-size:13px}
-@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:570px}.navlinks{gap:12px}}
-@media(max-width:600px){.nav{padding:0 4%;height:67px}.logo{font-size:17px}.navlinks{display:none}.cart{padding:9px 11px;font-size:11px}.hero{min-height:580px;padding:65px 7%;background-position:60% center}.section{padding:65px 5%}.section-head{display:block}.section-head h2{font-size:35px}.grid{grid-template-columns:1fr}.photo{height:230px}.banner{margin:0 5% 60px;padding:35px 25px;display:block}.banner h2{font-size:30px}.banner .primary{margin-top:20px}footer{flex-direction:column}.modal{padding:24px 18px}}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(15px);z-index:10}
+.logo{font-size:21px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:30px}
+nav a{color:#bbb;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.cart{border:1px solid #51452d;background:transparent;color:var(--gold);padding:11px 18px;border-radius:4px}
+.hero{min-height:650px;display:flex;align-items:center;padding:80px 9%;background:linear-gradient(90deg,#000e 0%,#0008 50%,transparent),url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:620px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:700}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(50px,7vw,88px);line-height:1.04;margin:22px 0}
+.hero p{color:#ccc;line-height:1.8;max-width:470px}
+.gold-btn{margin-top:30px;padding:15px 25px;background:var(--gold);border:0;color:#111;font-weight:800;letter-spacing:1px;transition:.2s}
+.gold-btn:hover{background:#f0d18a;transform:translateY(-2px)}
+section{padding:90px 8%}
+.section-top{text-align:center;margin-bottom:45px}
+.section-top .eyebrow{margin-bottom:13px}
+.section-top h2{font-family:'Playfair Display',serif;font-size:clamp(35px,5vw,53px);font-weight:500}
+.section-top p{color:var(--muted);margin-top:12px}
+.villas{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.villa{background:var(--panel);border:1px solid #292929;overflow:hidden;transition:.3s}
+.villa:hover{transform:translateY(-7px);border-color:#80683b}
+.villa img{width:100%;height:230px;object-fit:cover;display:block}
+.villa-info{padding:24px}
+.villa-info h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:500}
+.location{color:#999;font-size:12px;margin:9px 0 18px}
+.specs{display:flex;gap:18px;color:#bbb;font-size:12px;padding-bottom:20px}
+.price{color:var(--gold);font-size:22px;font-weight:800}
+.villa-info button{width:100%;margin-top:18px;padding:13px;background:transparent;border:1px solid var(--gold);color:var(--gold);transition:.2s}
+.villa-info button:hover{background:var(--gold);color:#111}
+.about{background:#111;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:400px;object-fit:cover}
+.about h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:500;margin:18px 0}
+.about p{color:#aaa;line-height:1.9;margin-bottom:15px}
+.about .gold-btn{margin-top:12px}
+.cart-panel{position:fixed;right:0;top:0;width:min(410px,100%);height:100vh;background:#111;z-index:30;padding:30px;transform:translateX(105%);transition:.3s;border-left:1px solid #333;overflow-y:auto}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.cart-head h2{font-family:'Playfair Display',serif;font-size:30px}
+.close{background:none;border:0;color:white;font-size:28px}
+.cart-item{padding:15px 0;border-bottom:1px solid #333}
+.cart-item strong{display:block;margin-bottom:7px}
+.cart-item span{color:var(--gold)}
+.remove{float:right;background:none;border:0;color:#999}
+.total{display:flex;justify-content:space-between;margin-top:25px;font-size:20px}
+.total strong{color:var(--gold)}
+.checkout{width:100%;margin-top:25px}
+.empty{color:#888;text-align:center;padding:35px 0}
+.overlay{position:fixed;inset:0;background:#0009;z-index:20;display:none}
+.overlay.show{display:block}
+.sike-screen{position:fixed;inset:0;background:#050505;z-index:50;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
+.sike-screen.show{display:flex}
+.sike-screen h1{color:var(--gold);font-size:clamp(75px,18vw,180px);font-weight:900;letter-spacing:10px}
+.sike-screen p{color:#aaa;font-size:18px;margin-top:15px}
+.sike-screen button{margin-top:30px;padding:13px 25px;background:transparent;border:1px solid var(--gold);color:var(--gold)}
+footer{padding:35px 8%;border-top:1px solid #292929;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:12px}
+.big-message{padding:100px 20px;text-align:center;background:linear-gradient(180deg,#090909,#19150d);border-top:1px solid #493b22}
+.big-message .small-label{color:var(--gold);letter-spacing:5px;font-size:12px;margin-bottom:25px}
+.big-message h2{color:var(--gold);font-size:clamp(38px,7vw,85px);font-weight:900;line-height:1.1;text-shadow:0 0 35px #d8b66a44}
+@media(max-width:850px){.villas{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about img{height:300px}}
+@media(max-width:580px){header{padding:0 5%;height:70px}nav{display:none}.logo{font-size:16px}.hero{min-height:570px;padding:60px 7%}section{padding:65px 6%}.villas{grid-template-columns:1fr}.villa img{height:240px}.about h2{font-size:39px}footer{flex-direction:column}}
 </style>
 </head>
 <body>
 
-<header class="nav">
- <a href="#" class="logo">TOTALLY REAL™<span>PRIVATE ESTATES</span></a>
- <nav class="navlinks">
-  <a href="#collection">COLLECTION</a>
-  <a href="#experience">EXPERIENCE</a>
-  <a href="#about">ABOUT</a>
- </nav>
- <button class="cart" id="cartBtn">BAG (<span id="cartCount">0</span>)</button>
+<header>
+  <div class="logo">TOTALLY <span>REAL™</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#villas">VILLAS</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+  <button class="cart" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
 </header>
 
-<section class="hero">
- <div class="hero-content">
-  <div class="eyebrow">The art of extraordinary living</div>
-  <h1>Live beyond<br><em>ordinary.</em></h1>
-  <p>Discover an exclusive collection of extraordinary private estates. Exceptional architecture, breathtaking views and a lifestyle reserved for the few.</p>
-  <a href="#collection" class="primary">EXPLORE THE COLLECTION ↗</a>
-  <div class="hero-note">EST. 2026 &nbsp; • &nbsp; THE WORLD'S MOST EXCLUSIVE ESTATES</div>
- </div>
-</section>
-
-<section class="section" id="collection">
- <div class="section-head">
-  <div><div class="eyebrow">Curated properties</div><h2>The Collection.</h2></div>
-  <p>Five extraordinary opportunities.<br>One extraordinary lifestyle.</p>
- </div>
- <div class="grid" id="villaGrid"></div>
-</section>
-
-<section class="banner" id="experience">
- <div><div class="eyebrow">A different kind of luxury</div><h2>Your next chapter awaits.</h2><p>Because ordinary was never an option.</p></div>
- <a href="#collection" class="primary">FIND YOUR ESTATE ↗</a>
-</section>
-
-<section class="section" id="about" style="padding-top:0">
- <div class="eyebrow">Our philosophy</div>
- <h2 style="font-family:'Playfair Display';font-size:36px;font-weight:400">Luxury without limits.</h2>
- <p style="color:#999;max-width:600px;line-height:2;font-size:13px">At TOTALLY REAL™, we believe every dream deserves an extraordinary address. Our collection celebrates architecture, imagination and the finer things in life.</p>
-</section>
-
-<footer><strong>TOTALLY REAL™</strong><span>© 2026 TOTALLY REAL™ ESTATES</span><span>EXTRAORDINARY LIVING. QUESTIONABLE BUSINESS.</span></footer>
-
-<div class="overlay" id="cartOverlay">
- <div class="modal">
-  <button class="close" id="closeCart">×</button>
-  <div class="eyebrow">Your selection</div><h2>Reservation Bag.</h2>
-  <p>Your dream estate is waiting.</p>
-  <div id="cartItems"></div>
-  <div class="total"><span>TOTAL</span><span id="cartTotal">$0</span></div>
-  <button class="primary checkout" id="checkoutBtn">PROCEED TO CHECKOUT →</button>
- </div>
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE ART OF LIVING</div>
+    <h1>Luxury Has A New Address.</h1>
+    <p>Discover extraordinary properties, breathtaking architecture and homes designed for an exceptional lifestyle.</p>
+    <button class="gold-btn" onclick="document.getElementById('villas').scrollIntoView()">EXPLORE COLLECTION</button>
+  </div>
 </div>
 
-<div class="overlay" id="checkoutOverlay">
- <div class="modal">
-  <button class="close" id="closeCheckout">×</button>
-  <div class="eyebrow">Final step</div>
-  <h2>Complete your reservation.</h2>
-  <p>Review your selection before continuing.</p>
-  <div id="checkoutSummary"></div>
-  <button class="primary checkout" id="confirmBtn">CONFIRM PURCHASE →</button>
-  <p style="text-align:center;font-size:10px">DEMO EXPERIENCE · NO REAL PAYMENTS</p>
- </div>
+<section id="villas">
+  <div class="section-top">
+    <div class="eyebrow">EXCLUSIVE COLLECTION</div>
+    <h2>Find Your Dream Villa</h2>
+    <p>Six extraordinary properties. One extraordinary lifestyle.</p>
+  </div>
+
+  <div class="villas">
+    <article class="villa">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80">
+      <div class="villa-info"><h3>Villa Serenity</h3><div class="location">MONACO · FRENCH RIVIERA</div><div class="specs"><span>5 Bedrooms</span><span>4 Bathrooms</span></div><div class="price">€8,500,000</div><button onclick="addToCart('Villa Serenity',8500000)">ADD TO BAG</button></div>
+    </article>
+    <article class="villa">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80">
+      <div class="villa-info"><h3>Villa Horizon</h3><div class="location">IBIZA · SPAIN</div><div class="specs"><span>6 Bedrooms</span><span>5 Bathrooms</span></div><div class="price">€6,200,000</div><button onclick="addToCart('Villa Horizon',6200000)">ADD TO BAG</button></div>
+    </article>
+    <article class="villa">
+      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80">
+      <div class="villa-info"><h3>Villa Royale</h3><div class="location">DUBAI · UAE</div><div class="specs"><span>8 Bedrooms</span><span>7 Bathrooms</span></div><div class="price">€12,900,000</div><button onclick="addToCart('Villa Royale',12900000)">ADD TO BAG</button></div>
+    </article>
+    <article class="villa">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80">
+      <div class="villa-info"><h3>Villa Azure</h3><div class="location">SANTORINI · GREECE</div><div class="specs"><span>4 Bedrooms</span><span>3 Bathrooms</span></div><div class="price">€4,750,000</div><button onclick="addToCart('Villa Azure',4750000)">ADD TO BAG</button></div>
+    </article>
+    <article class="villa">
+      <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80">
+      <div class="villa-info"><h3>Villa Infinity</h3><div class="location">LOS ANGELES · USA</div><div class="specs"><span>7 Bedrooms</span><span>6 Bathrooms</span></div><div class="price">€15,000,000</div><button onclick="addToCart('Villa Infinity',15000000)">ADD TO BAG</button></div>
+    </article>
+    <article class="villa">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80">
+      <div class="villa-info"><h3>Villa Paradise</h3><div class="location">MALDIVES · INDIAN OCEAN</div><div class="specs"><span>5 Bedrooms</span><span>5 Bathrooms</span></div><div class="price">€9,800,000</div><button onclick="addToCart('Villa Paradise',9800000)">ADD TO BAG</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85">
+  <div>
+    <div class="eyebrow">OUR PHILOSOPHY</div>
+    <h2>Beyond Ordinary Living.</h2>
+    <p>At TOTALLY REAL™, we believe that a home should be more than just a place to live. It should be an experience.</p>
+    <p>Our exclusive collection brings together exceptional architecture, stunning locations and unforgettable design.</p>
+    <p>We don't just sell properties. We sell dreams.</p>
+    <button class="gold-btn" onclick="document.getElementById('villas').scrollIntoView()">DISCOVER THE VILLAS</button>
+  </div>
+</section>
+
+<div class="big-message">
+  <div class="small-label">A VERY IMPORTANT MESSAGE</div>
+  <h2>Paul ist sehr idiotisch</h2>
 </div>
 
-<div class="overlay" id="sike">
- <div class="sike-content">
-  <div class="eyebrow">TOTALLY REAL™ PRESENTS</div>
-  <div class="big">SIKE.</div>
-  <h2>YOU REALLY THOUGHT? 💀</h2>
-  <p>Bro tried to buy a $75 million villa on a website called TOTALLY REAL.</p>
-  <p style="color:#d8b66f">NO VILLA. NO PAYMENT. JUST VIBES.</p>
-  <button class="primary" id="backBtn">BACK TO REALITY ↗</button>
- </div>
+<footer>
+  <div>© 2026 TOTALLY REAL™</div>
+  <div>THE ART OF LIVING · THE ART OF LUXURY</div>
+  <div>100% TOTALLY REAL. DEFINITELY.</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"><div class="empty">Your bag is empty.</div></div>
+  <div class="total"><span>Total</span><strong id="cartTotal">€0</strong></div>
+  <button class="gold-btn checkout" onclick="checkout()">PROCEED TO CHECKOUT</button>
+</div>
+
+<div class="sike-screen" id="sikeScreen">
+  <div>
+    <h1>SIKE.</h1>
+    <p>You really thought you were buying a villa? 💀</p>
+    <p>Thanks for shopping at TOTALLY REAL™.</p>
+    <button onclick="closeSike()">BACK TO REALITY</button>
+  </div>
 </div>
 
 <script>
-const villas=[
- {id:1,name:"The Golden Horizon",place:"Beverly Hills, California",price:75000000,beds:8,baths:12,area:"1,200 m²",tag:"MOST EXCLUSIVE",img:"photo-1613490493576-7fde63acd811"},
- {id:2,name:"Azure Paradise",place:"Amalfi Coast, Italy",price:48500000,beds:6,baths:8,area:"850 m²",tag:"OCEANFRONT",img:"photo-1600607687939-ce8a6c25118c"},
- {id:3,name:"The Glass Palace",place:"Dubai, UAE",price:120000000,beds:10,baths:14,area:"2,100 m²",tag:"ULTRA LUXURY",img:"photo-1600607687920-4e2a09cf159d"},
- {id:4,name:"Palm Royale",place:"Miami, Florida",price:32000000,beds:5,baths:7,area:"720 m²",tag:"PRIVATE ESTATE",img:"photo-1600607687644-c7171b42498f"},
- {id:5,name:"Villa Serenity",place:"Santorini, Greece",price:18500000,beds:4,baths:5,area:"490 m²",tag:"RARE FIND",img:"photo-1613977257363-707ba9348227"},
- {id:6,name:"The Grand Estate",place:"Monaco, French Riviera",price:95000000,beds:9,baths:11,area:"1,600 m²",tag:"SIGNATURE",img:"photo-1600566753086-00f18fb6b3ea"}
-];
 let cart=[];
-const money=n=>'$'+n.toLocaleString('en-US');
-const grid=document.getElementById('villaGrid');
 
-grid.innerHTML=villas.map(v=>`
- <article class="card">
-  <div class="photo">
-   <img src="https://images.unsplash.com/${v.img}?auto=format&fit=crop&w=900&q=85" alt="${v.name}" loading="lazy">
-   <span class="tag">${v.tag}</span>
-  </div>
-  <div class="card-body">
-   <h3>${v.name}</h3>
-   <div class="location">⌖ ${v.place}</div>
-   <div class="details"><span>♙ ${v.beds} BEDS</span><span>♧ ${v.baths} BATHS</span><span>⌂ ${v.area}</span></div>
-   <div class="card-bottom"><div class="price">${money(v.price)}</div><button class="add" onclick="addToCart(${v.id})">ADD TO BAG +</button></div>
-  </div>
- </article>`).join('');
-
-function addToCart(id){
- if(cart.includes(id)){showToast('Already in your bag.');return;}
- cart.push(id);updateCart();showToast('Added to your luxury collection.');
+function formatPrice(value){
+  return '€'+value.toLocaleString('de-DE');
 }
-function removeFromCart(id){cart=cart.filter(x=>x!==id);updateCart();}
+
+function addToCart(name,price){
+  cart.push({name,price});
+  updateCart();
+  openCart();
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
 function updateCart(){
- document.getElementById('cartCount').textContent=cart.length;
- const items=document.getElementById('cartItems');
- if(!cart.length){
-  items.innerHTML='<div class="empty">Your bag is currently empty.</div>';
- }else{
-  items.innerHTML=cart.map(id=>{
-   const v=villas.find(x=>x.id===id);
-   return `<div class="cart-item"><div><strong>${v.name}</strong><br><span style="color:#999">${v.place}</span><br><span style="color:#d8b66f">${money(v.price)}</span></div><button class="remove" onclick="removeFromCart(${id})">REMOVE ×</button></div>`;
-  }).join('');
- }
- document.getElementById('cartTotal').textContent=money(cart.reduce((sum,id)=>sum+villas.find(v=>v.id===id).price,0));
+  document.getElementById('cartCount').textContent=cart.length;
+  const items=document.getElementById('cartItems');
+  const total=document.getElementById('cartTotal');
+
+  if(cart.length===0){
+    items.innerHTML='<div class="empty">Your bag is empty.</div>';
+  }else{
+    items.innerHTML=cart.map((item,index)=>`
+      <div class="cart-item">
+        <button class="remove" onclick="removeItem(${index})">REMOVE</button>
+        <strong>${item.name}</strong>
+        <span>${formatPrice(item.price)}</span>
+      </div>
+    `).join('');
+  }
+
+  total.textContent=formatPrice(cart.reduce((sum,item)=>sum+item.price,0));
 }
-function showToast(message){
- const old=document.getElementById('toastMessage');
- if(old)old.remove();
- const el=document.createElement('div');
- el.id='toastMessage';el.textContent=message;
- el.style.cssText='position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#d8b66f;color:#111;padding:14px 22px;z-index:80;font-size:12px;border-radius:4px;box-shadow:0 5px 25px #0008';
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),2200);
+
+function openCart(){
+  document.getElementById('cartPanel').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
 }
-const cartOverlay=document.getElementById('cartOverlay');
-const checkoutOverlay=document.getElementById('checkoutOverlay');
-const sike=document.getElementById('sike');
-document.getElementById('cartBtn').onclick=()=>cartOverlay.style.display='flex';
-document.getElementById('closeCart').onclick=()=>cartOverlay.style.display='none';
-document.getElementById('closeCheckout').onclick=()=>checkoutOverlay.style.display='none';
-document.getElementById('checkoutBtn').onclick=()=>{
- if(!cart.length){showToast('Your bag is empty!');return;}
- cartOverlay.style.display='none';
- document.getElementById('checkoutSummary').innerHTML=cart.map(id=>{
-  const v=villas.find(x=>x.id===id);
-  return `<div class="cart-item"><strong>${v.name}</strong><span style="color:#d8b66f">${money(v.price)}</span></div>`;
- }).join('');
- checkoutOverlay.style.display='flex';
-};
-document.getElementById('confirmBtn').onclick=()=>{
- checkoutOverlay.style.display='none';
- sike.style.display='flex';
-};
-document.getElementById('backBtn').onclick=()=>{
- sike.style.display='none';cart=[];updateCart();
- window.scrollTo({top:0,behavior:'smooth'});
-};
-[cartOverlay,checkoutOverlay].forEach(el=>el.addEventListener('click',e=>{
- if(e.target===el)el.style.display='none';
-}));
-updateCart();
+
+function closeCart(){
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function checkout(){
+  if(cart.length===0){
+    alert('Your bag is empty!');
+    return;
+  }
+  closeCart();
+  document.getElementById('sikeScreen').classList.add('show');
+  cart=[];
+  updateCart();
+}
+
+function closeSike(){
+  document.getElementById('sikeScreen').classList.remove('show');
+}
 </script>
 </body>
 </html>
