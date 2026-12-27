@@ -4,236 +4,678 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOTALLY REAL™ — Luxury Villas</title>
+<title>WEBOS — Desktop</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-:root{--gold:#d8b66a;--dark:#090909;--panel:#151515;--muted:#999}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--dark);color:white;font-family:'DM Sans',sans-serif}
-button{font:inherit;cursor:pointer}
-header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(15px);z-index:10}
-.logo{font-size:21px;font-weight:800;letter-spacing:3px}
-.logo span{color:var(--gold)}
-nav{display:flex;gap:30px}
-nav a{color:#bbb;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
-.cart{border:1px solid #51452d;background:transparent;color:var(--gold);padding:11px 18px;border-radius:4px}
-.hero{min-height:650px;display:flex;align-items:center;padding:80px 9%;background:linear-gradient(90deg,#000e 0%,#0008 50%,transparent),url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero-content{max-width:620px}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:700}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(50px,7vw,88px);line-height:1.04;margin:22px 0}
-.hero p{color:#ccc;line-height:1.8;max-width:470px}
-.gold-btn{margin-top:30px;padding:15px 25px;background:var(--gold);border:0;color:#111;font-weight:800;letter-spacing:1px;transition:.2s}
-.gold-btn:hover{background:#f0d18a;transform:translateY(-2px)}
-section{padding:90px 8%}
-.section-top{text-align:center;margin-bottom:45px}
-.section-top .eyebrow{margin-bottom:13px}
-.section-top h2{font-family:'Playfair Display',serif;font-size:clamp(35px,5vw,53px);font-weight:500}
-.section-top p{color:var(--muted);margin-top:12px}
-.villas{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.villa{background:var(--panel);border:1px solid #292929;overflow:hidden;transition:.3s}
-.villa:hover{transform:translateY(-7px);border-color:#80683b}
-.villa img{width:100%;height:230px;object-fit:cover;display:block}
-.villa-info{padding:24px}
-.villa-info h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:500}
-.location{color:#999;font-size:12px;margin:9px 0 18px}
-.specs{display:flex;gap:18px;color:#bbb;font-size:12px;padding-bottom:20px}
-.price{color:var(--gold);font-size:22px;font-weight:800}
-.villa-info button{width:100%;margin-top:18px;padding:13px;background:transparent;border:1px solid var(--gold);color:var(--gold);transition:.2s}
-.villa-info button:hover{background:var(--gold);color:#111}
-.about{background:#111;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about img{width:100%;height:400px;object-fit:cover}
-.about h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:500;margin:18px 0}
-.about p{color:#aaa;line-height:1.9;margin-bottom:15px}
-.about .gold-btn{margin-top:12px}
-.cart-panel{position:fixed;right:0;top:0;width:min(410px,100%);height:100vh;background:#111;z-index:30;padding:30px;transform:translateX(105%);transition:.3s;border-left:1px solid #333;overflow-y:auto}
-.cart-panel.open{transform:translateX(0)}
-.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.cart-head h2{font-family:'Playfair Display',serif;font-size:30px}
-.close{background:none;border:0;color:white;font-size:28px}
-.cart-item{padding:15px 0;border-bottom:1px solid #333}
-.cart-item strong{display:block;margin-bottom:7px}
-.cart-item span{color:var(--gold)}
-.remove{float:right;background:none;border:0;color:#999}
-.total{display:flex;justify-content:space-between;margin-top:25px;font-size:20px}
-.total strong{color:var(--gold)}
-.checkout{width:100%;margin-top:25px}
-.empty{color:#888;text-align:center;padding:35px 0}
-.overlay{position:fixed;inset:0;background:#0009;z-index:20;display:none}
-.overlay.show{display:block}
-.sike-screen{position:fixed;inset:0;background:#050505;z-index:50;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
-.sike-screen.show{display:flex}
-.sike-screen h1{color:var(--gold);font-size:clamp(75px,18vw,180px);font-weight:900;letter-spacing:10px}
-.sike-screen p{color:#aaa;font-size:18px;margin-top:15px}
-.sike-screen button{margin-top:30px;padding:13px 25px;background:transparent;border:1px solid var(--gold);color:var(--gold)}
-footer{padding:35px 8%;border-top:1px solid #292929;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:12px}
-.big-message{padding:100px 20px;text-align:center;background:linear-gradient(180deg,#090909,#19150d);border-top:1px solid #493b22}
-.big-message .small-label{color:var(--gold);letter-spacing:5px;font-size:12px;margin-bottom:25px}
-.big-message h2{color:var(--gold);font-size:clamp(38px,7vw,85px);font-weight:900;line-height:1.1;text-shadow:0 0 35px #d8b66a44}
-@media(max-width:850px){.villas{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about img{height:300px}}
-@media(max-width:580px){header{padding:0 5%;height:70px}nav{display:none}.logo{font-size:16px}.hero{min-height:570px;padding:60px 7%}section{padding:65px 6%}.villas{grid-template-columns:1fr}.villa img{height:240px}.about h2{font-size:39px}footer{flex-direction:column}}
+:root{
+  --accent:#d9b66f;
+  --glass:rgba(20,22,29,.82);
+  --line:rgba(255,255,255,.12);
+  --text:#f6f6f8;
+  --muted:#a3a5b0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  overflow:hidden;
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  background:#10131d;
+  user-select:none;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+#desktop{
+  height:100dvh;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  background:
+  linear-gradient(120deg,rgba(0,0,0,.15),rgba(0,0,0,.4)),
+  url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85') center/cover;
+  transition:background .3s;
+}
+#desktop:after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(20,25,50,.15),transparent 60%);
+  pointer-events:none;
+}
+.desktop-icons{
+  position:absolute;top:20px;left:18px;
+  display:grid;grid-template-columns:repeat(1,85px);
+  gap:15px;z-index:2;
+}
+.desktop-icon{
+  width:78px;min-height:75px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:7px;
+  border:1px solid transparent;
+  border-radius:12px;
+  background:transparent;color:white;
+  font-size:11px;text-shadow:0 2px 5px #000;
+  padding:8px 3px;
+}
+.desktop-icon:hover{background:#ffffff20;border-color:#ffffff30}
+.desktop-icon .emoji{font-size:30px}
+#clock-widget{
+  position:absolute;right:35px;top:32px;
+  text-align:right;z-index:2;
+  text-shadow:0 2px 12px #000;
+}
+#clock{font-size:48px;font-weight:600;letter-spacing:-3px}
+#date{font-size:13px;color:#ddd;margin-top:3px}
+#brand{
+  position:absolute;right:35px;bottom:95px;
+  font-size:12px;letter-spacing:5px;
+  color:#ffffff80;z-index:1;
+}
+#taskbar{
+  position:absolute;z-index:1000;
+  bottom:13px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;
+  padding:9px 13px;
+  background:rgba(14,15,20,.75);
+  backdrop-filter:blur(25px);
+  border:1px solid #ffffff25;
+  border-radius:19px;
+  box-shadow:0 12px 40px #0006;
+  max-width:calc(100% - 20px);
+}
+.task-icon{
+  width:43px;height:43px;border-radius:12px;
+  background:transparent;border:0;color:white;
+  font-size:23px;transition:.18s;
+}
+.task-icon:hover{background:#ffffff20;transform:translateY(-4px)}
+.task-icon.active{background:#ffffff20}
+.task-separator{height:30px;width:1px;background:#ffffff25}
+#task-time{font-size:11px;color:#ddd;padding:0 7px;white-space:nowrap}
+.window{
+  position:absolute;z-index:10;
+  width:650px;height:440px;
+  max-width:calc(100vw - 20px);
+  max-height:calc(100dvh - 100px);
+  background:rgba(17,19,25,.94);
+  backdrop-filter:blur(28px);
+  border:1px solid #ffffff22;
+  border-radius:15px;
+  box-shadow:0 25px 90px #0009;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  resize:both;
+  min-width:280px;min-height:190px;
+}
+.window.maximized{
+  left:10px!important;top:10px!important;
+  width:calc(100% - 20px)!important;
+  height:calc(100% - 90px)!important;
+  resize:none;
+}
+.window-header{
+  height:48px;min-height:48px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  background:#ffffff08;
+  border-bottom:1px solid #ffffff12;
+  cursor:grab;
+  touch-action:none;
+}
+.window-header:active{cursor:grabbing}
+.window-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.window-controls{display:flex;gap:7px}
+.window-controls button{
+  width:27px;height:27px;
+  border-radius:7px;border:0;
+  background:#ffffff12;color:white;
+}
+.window-controls button:hover{background:#ffffff30}
+.window-controls .close:hover{background:#e05252}
+.window-content{
+  flex:1;overflow:auto;padding:20px;
+  user-select:text;
+}
+.window-content input,.window-content textarea{
+  user-select:text;
+}
+.app-title{font-size:23px;font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);font-size:12px}
+.app-btn{
+  background:var(--accent);color:#17130a;
+  border:0;border-radius:8px;
+  padding:10px 15px;font-weight:700;
+}
+.secondary{
+  background:#ffffff12;color:white;
+  border:1px solid #ffffff20;
+  border-radius:8px;padding:10px 14px;
+}
+.field{
+  width:100%;padding:12px;
+  color:white;background:#ffffff0b;
+  border:1px solid #ffffff20;
+  border-radius:8px;outline:none;
+}
+.field:focus{border-color:var(--accent)}
+/* FILES */
+.file-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:12px;margin-top:22px;
+}
+.file-card{
+  padding:18px 8px;text-align:center;
+  background:#ffffff08;border:1px solid #ffffff12;
+  border-radius:12px;cursor:pointer;
+}
+.file-card:hover{background:#ffffff17}
+.file-card .emoji{font-size:30px;margin-bottom:10px}
+.file-card div:last-child{font-size:11px;color:#ddd}
+/* NOTES */
+#notesArea{
+  width:100%;height:100%;min-height:210px;
+  resize:none;background:transparent;
+  color:white;border:0;outline:none;
+  font-size:15px;line-height:1.8;
+}
+/* CALCULATOR */
+.calc{
+  max-width:330px;margin:auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+#calcDisplay{
+  grid-column:span 4;
+  text-align:right;font-size:32px;
+  padding:22px 12px;background:#ffffff0c;
+  border-radius:10px;margin-bottom:8px;
+  overflow:hidden;
+}
+.calc button{
+  padding:17px 5px;background:#ffffff12;
+  border:0;border-radius:10px;color:white;font-size:17px;
+}
+.calc button:hover{background:#ffffff28}
+.calc .operator{color:var(--accent)}
+.calc .equal{background:var(--accent);color:#111}
+/* SETTINGS */
+.settings-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin-top:20px;
+}
+.setting-card{
+  background:#ffffff0b;border:1px solid #ffffff15;
+  border-radius:12px;padding:15px;
+}
+.wallpapers{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.wall{
+  width:65px;height:65px;border-radius:10px;
+  border:2px solid #ffffff50;cursor:pointer;
+}
+.wall:hover{border-color:var(--accent)}
+/* STORE */
+.store-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;
+}
+.store-card{
+  background:#ffffff0b;border:1px solid #ffffff15;
+  padding:17px;border-radius:12px;
+}
+.store-card .emoji{font-size:30px}
+.store-card h3{font-size:14px;margin:10px 0 5px}
+.store-card p{font-size:11px;color:#aaa;min-height:30px}
+.store-card button{margin-top:12px}
+/* BROWSER */
+.browser-bar{display:flex;gap:8px;margin-bottom:15px}
+.browser-bar input{flex:1;min-width:0}
+.browser-page{
+  background:#f4f4f4;color:#171717;
+  min-height:230px;border-radius:10px;
+  padding:25px;
+}
+.browser-page h2{font-size:26px;margin:0 0 12px}
+.browser-page p{line-height:1.6}
+.browser-page a{color:#1768c4}
+/* START MENU */
+#start-menu{
+  position:absolute;z-index:900;
+  bottom:82px;left:50%;transform:translateX(-50%);
+  width:min(430px,calc(100% - 25px));
+  padding:20px;background:rgba(15,17,23,.95);
+  border:1px solid #ffffff25;border-radius:18px;
+  backdrop-filter:blur(30px);
+  box-shadow:0 20px 70px #0009;
+  display:none;
+}
+#start-menu.show{display:block}
+.start-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.start-top strong{font-size:17px}
+.start-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.start-apps button{
+  background:#ffffff09;color:white;
+  border:1px solid transparent;border-radius:10px;
+  padding:15px 5px;font-size:12px;
+}
+.start-apps button:hover{background:#ffffff20;border-color:#ffffff20}
+.start-apps span{display:block;font-size:25px;margin-bottom:7px}
+#search{margin:0 0 15px}
+#toast{
+  position:absolute;z-index:2000;bottom:90px;left:50%;
+  transform:translateX(-50%);
+  background:#171920;border:1px solid #ffffff25;
+  border-radius:10px;padding:12px 20px;
+  font-size:12px;opacity:0;pointer-events:none;
+  transition:.2s;
+}
+#toast.show{opacity:1}
+@media(max-width:600px){
+  .desktop-icons{grid-template-columns:repeat(2,75px);gap:5px;top:12px;left:8px}
+  .desktop-icon{width:70px;min-height:65px}
+  #clock-widget{right:15px;top:15px}
+  #clock{font-size:32px}
+  #date{font-size:10px}
+  #brand{display:none}
+  #taskbar{bottom:8px;padding:7px 8px;gap:3px}
+  .task-icon{width:37px;height:39px;font-size:20px}
+  #task-time{display:none}
+  .window{left:10px!important;top:75px!important;width:calc(100% - 20px)!important;height:calc(100% - 155px)!important;max-height:none;resize:none}
+  .window.maximized{top:8px!important;height:calc(100% - 75px)!important}
+  .window-content{padding:14px}
+  .settings-grid,.store-grid{grid-template-columns:1fr}
+  .calc{max-width:100%}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">TOTALLY <span>REAL™</span></div>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#villas">VILLAS</a>
-    <a href="#about">ABOUT</a>
-  </nav>
-  <button class="cart" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
-</header>
+<div id="desktop">
 
-<div class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">THE ART OF LIVING</div>
-    <h1>Luxury Has A New Address.</h1>
-    <p>Discover extraordinary properties, breathtaking architecture and homes designed for an exceptional lifestyle.</p>
-    <button class="gold-btn" onclick="document.getElementById('villas').scrollIntoView()">EXPLORE COLLECTION</button>
-  </div>
-</div>
-
-<section id="villas">
-  <div class="section-top">
-    <div class="eyebrow">EXCLUSIVE COLLECTION</div>
-    <h2>Find Your Dream Villa</h2>
-    <p>Six extraordinary properties. One extraordinary lifestyle.</p>
+  <div class="desktop-icons" id="desktopIcons">
+    <button class="desktop-icon" onclick="openApp('files')"><span class="emoji">📁</span>Files</button>
+    <button class="desktop-icon" onclick="openApp('notes')"><span class="emoji">📝</span>Notes</button>
+    <button class="desktop-icon" onclick="openApp('browser')"><span class="emoji">🌐</span>Browser</button>
+    <button class="desktop-icon" onclick="openApp('calculator')"><span class="emoji">🧮</span>Calculator</button>
+    <button class="desktop-icon" onclick="openApp('settings')"><span class="emoji">⚙️</span>Settings</button>
+    <button class="desktop-icon" onclick="openApp('store')"><span class="emoji">🛍️</span>App Store</button>
   </div>
 
-  <div class="villas">
-    <article class="villa">
-      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80">
-      <div class="villa-info"><h3>Villa Serenity</h3><div class="location">MONACO · FRENCH RIVIERA</div><div class="specs"><span>5 Bedrooms</span><span>4 Bathrooms</span></div><div class="price">€8,500,000</div><button onclick="addToCart('Villa Serenity',8500000)">ADD TO BAG</button></div>
-    </article>
-    <article class="villa">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80">
-      <div class="villa-info"><h3>Villa Horizon</h3><div class="location">IBIZA · SPAIN</div><div class="specs"><span>6 Bedrooms</span><span>5 Bathrooms</span></div><div class="price">€6,200,000</div><button onclick="addToCart('Villa Horizon',6200000)">ADD TO BAG</button></div>
-    </article>
-    <article class="villa">
-      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80">
-      <div class="villa-info"><h3>Villa Royale</h3><div class="location">DUBAI · UAE</div><div class="specs"><span>8 Bedrooms</span><span>7 Bathrooms</span></div><div class="price">€12,900,000</div><button onclick="addToCart('Villa Royale',12900000)">ADD TO BAG</button></div>
-    </article>
-    <article class="villa">
-      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80">
-      <div class="villa-info"><h3>Villa Azure</h3><div class="location">SANTORINI · GREECE</div><div class="specs"><span>4 Bedrooms</span><span>3 Bathrooms</span></div><div class="price">€4,750,000</div><button onclick="addToCart('Villa Azure',4750000)">ADD TO BAG</button></div>
-    </article>
-    <article class="villa">
-      <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80">
-      <div class="villa-info"><h3>Villa Infinity</h3><div class="location">LOS ANGELES · USA</div><div class="specs"><span>7 Bedrooms</span><span>6 Bathrooms</span></div><div class="price">€15,000,000</div><button onclick="addToCart('Villa Infinity',15000000)">ADD TO BAG</button></div>
-    </article>
-    <article class="villa">
-      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80">
-      <div class="villa-info"><h3>Villa Paradise</h3><div class="location">MALDIVES · INDIAN OCEAN</div><div class="specs"><span>5 Bedrooms</span><span>5 Bathrooms</span></div><div class="price">€9,800,000</div><button onclick="addToCart('Villa Paradise',9800000)">ADD TO BAG</button></div>
-    </article>
+  <div id="clock-widget">
+    <div id="clock">09:41</div>
+    <div id="date">Loading date...</div>
   </div>
-</section>
 
-<section class="about" id="about">
-  <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85">
-  <div>
-    <div class="eyebrow">OUR PHILOSOPHY</div>
-    <h2>Beyond Ordinary Living.</h2>
-    <p>At TOTALLY REAL™, we believe that a home should be more than just a place to live. It should be an experience.</p>
-    <p>Our exclusive collection brings together exceptional architecture, stunning locations and unforgettable design.</p>
-    <p>We don't just sell properties. We sell dreams.</p>
-    <button class="gold-btn" onclick="document.getElementById('villas').scrollIntoView()">DISCOVER THE VILLAS</button>
+  <div id="brand">WEBOS</div>
+
+  <div id="start-menu">
+    <div class="start-top">
+      <strong>WEBOS Apps</strong>
+      <span style="color:var(--muted);font-size:11px">VERSION 1.0</span>
+    </div>
+    <input id="search" class="field" placeholder="Search applications..." oninput="filterApps(this.value)">
+    <div class="start-apps" id="startApps">
+      <button data-name="files" onclick="launch('files')"><span>📁</span>Files</button>
+      <button data-name="notes" onclick="launch('notes')"><span>📝</span>Notes</button>
+      <button data-name="browser" onclick="launch('browser')"><span>🌐</span>Browser</button>
+      <button data-name="calculator" onclick="launch('calculator')"><span>🧮</span>Calculator</button>
+      <button data-name="settings" onclick="launch('settings')"><span>⚙️</span>Settings</button>
+      <button data-name="store" onclick="launch('store')"><span>🛍️</span>App Store</button>
+    </div>
   </div>
-</section>
 
-<div class="big-message">
-  <div class="small-label">A VERY IMPORTANT MESSAGE</div>
-  <h2>Paul ist sehr idiotisch</h2>
-</div>
+  <div id="windows"></div>
+  <div id="toast"></div>
 
-<footer>
-  <div>© 2027 TOTALLY REAL™</div>
-  <div>THE ART OF LIVING · THE ART OF LUXURY</div>
-  <div>100% TOTALLY REAL. DEFINITELY.</div>
-</footer>
-
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-<div class="cart-panel" id="cartPanel">
-  <div class="cart-head"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div>
-  <div id="cartItems"><div class="empty">Your bag is empty.</div></div>
-  <div class="total"><span>Total</span><strong id="cartTotal">€0</strong></div>
-  <button class="gold-btn checkout" onclick="checkout()">PROCEED TO CHECKOUT</button>
-</div>
-
-<div class="sike-screen" id="sikeScreen">
-  <div>
-    <h1>SIKE.</h1>
-    <p>You really thought you were buying a villa? 💀</p>
-    <p>Thanks for shopping at TOTALLY REAL™.</p>
-    <button onclick="closeSike()">BACK TO REALITY</button>
+  <div id="taskbar">
+    <button class="task-icon" title="Start" onclick="toggleStart()">⊞</button>
+    <div class="task-separator"></div>
+    <button class="task-icon" title="Files" onclick="openApp('files')">📁</button>
+    <button class="task-icon" title="Browser" onclick="openApp('browser')">🌐</button>
+    <button class="task-icon" title="Notes" onclick="openApp('notes')">📝</button>
+    <button class="task-icon" title="Calculator" onclick="openApp('calculator')">🧮</button>
+    <div class="task-separator"></div>
+    <div id="task-time">09:41</div>
   </div>
 </div>
 
 <script>
-let cart=[];
+const apps={
+ files:{title:'File Explorer',icon:'📁',width:650,height:440},
+ notes:{title:'Notes',icon:'📝',width:570,height:420},
+ browser:{title:'Web Browser',icon:'🌐',width:720,height:490},
+ calculator:{title:'Calculator',icon:'🧮',width:380,height:480},
+ settings:{title:'Settings',icon:'⚙️',width:650,height:490},
+ store:{title:'WEBOS App Store',icon:'🛍️',width:650,height:480}
+};
 
-function formatPrice(value){
-  return '€'+value.toLocaleString('de-DE');
+let zIndex=20;
+let windowCount=0;
+let notesText=localStorage.getItem('webos-notes')||'Welcome to WEBOS!\\n\\nYour own little desktop operating system.';
+
+function clockUpdate(){
+ const now=new Date();
+ const time=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ document.getElementById('clock').textContent=time;
+ document.getElementById('task-time').textContent=time;
+ document.getElementById('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+}
+clockUpdate();
+setInterval(clockUpdate,1000);
+
+function toast(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;
+ t.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
 }
 
-function addToCart(name,price){
-  cart.push({name,price});
-  updateCart();
-  openCart();
+function toggleStart(){
+ document.getElementById('start-menu').classList.toggle('show');
+}
+function launch(id){
+ document.getElementById('start-menu').classList.remove('show');
+ openApp(id);
+}
+function filterApps(value){
+ document.querySelectorAll('#startApps button').forEach(btn=>{
+  btn.style.display=btn.dataset.name.includes(value.toLowerCase())?'block':'none';
+ });
 }
 
-function removeItem(index){
-  cart.splice(index,1);
-  updateCart();
+function openApp(id){
+ const app=apps[id];
+ if(!app)return;
+ document.getElementById('start-menu').classList.remove('show');
+
+ const existing=document.querySelector('[data-app="'+id+'"]');
+ if(existing){
+  existing.style.display='flex';
+  focusWindow(existing);
+  return;
+ }
+
+ const win=document.createElement('div');
+ win.className='window';
+ win.dataset.app=id;
+ win.style.width=app.width+'px';
+ win.style.height=app.height+'px';
+ win.style.left=Math.max(10,Math.min(window.innerWidth-app.width-20,100+windowCount*25))+'px';
+ win.style.top=Math.max(10,Math.min(window.innerHeight-app.height-100,75+windowCount*20))+'px';
+ win.style.zIndex=++zIndex;
+ windowCount++;
+
+ win.innerHTML=`
+  <div class="window-header">
+   <div class="window-title"><span>${app.icon}</span>${app.title}</div>
+   <div class="window-controls">
+    <button onclick="minimizeWindow(this)">−</button>
+    <button onclick="maximizeWindow(this)">□</button>
+    <button class="close" onclick="closeWindow(this)">×</button>
+   </div>
+  </div>
+  <div class="window-content">${getContent(id)}</div>
+ `;
+ document.getElementById('windows').appendChild(win);
+ makeDraggable(win);
+ focusWindow(win);
+ if(id==='notes')setupNotes(win);
+ if(id==='browser')setupBrowser(win);
+ if(id==='calculator')setupCalculator(win);
+ if(id==='settings')setupSettings(win);
+ if(id==='store')setupStore(win);
 }
 
-function updateCart(){
-  document.getElementById('cartCount').textContent=cart.length;
-  const items=document.getElementById('cartItems');
-  const total=document.getElementById('cartTotal');
-
-  if(cart.length===0){
-    items.innerHTML='<div class="empty">Your bag is empty.</div>';
-  }else{
-    items.innerHTML=cart.map((item,index)=>`
-      <div class="cart-item">
-        <button class="remove" onclick="removeItem(${index})">REMOVE</button>
-        <strong>${item.name}</strong>
-        <span>${formatPrice(item.price)}</span>
-      </div>
-    `).join('');
-  }
-
-  total.textContent=formatPrice(cart.reduce((sum,item)=>sum+item.price,0));
+function focusWindow(win){
+ document.querySelectorAll('.window').forEach(w=>w.style.zIndex=10);
+ win.style.zIndex=++zIndex;
 }
 
-function openCart(){
-  document.getElementById('cartPanel').classList.add('open');
-  document.getElementById('overlay').classList.add('show');
+function closeWindow(btn){
+ btn.closest('.window').remove();
+}
+function minimizeWindow(btn){
+ btn.closest('.window').style.display='none';
+}
+function maximizeWindow(btn){
+ const win=btn.closest('.window');
+ win.classList.toggle('maximized');
+ if(!win.classList.contains('maximized')){
+  win.style.width='650px';
+  win.style.height='440px';
+  win.style.left='100px';
+  win.style.top='80px';
+ }
 }
 
-function closeCart(){
-  document.getElementById('cartPanel').classList.remove('open');
-  document.getElementById('overlay').classList.remove('show');
+function makeDraggable(win){
+ const head=win.querySelector('.window-header');
+ let startX,startY,origX,origY,dragging=false;
+ head.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.window-controls'))return;
+  if(win.classList.contains('maximized'))return;
+  dragging=true;
+  focusWindow(win);
+  startX=e.clientX;startY=e.clientY;
+  origX=win.offsetLeft;origY=win.offsetTop;
+  head.setPointerCapture(e.pointerId);
+ });
+ head.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  let x=origX+e.clientX-startX;
+  let y=origY+e.clientY-startY;
+  x=Math.max(0,Math.min(window.innerWidth-win.offsetWidth,x));
+  y=Math.max(0,Math.min(window.innerHeight-100,y));
+  win.style.left=x+'px';win.style.top=y+'px';
+ });
+ head.addEventListener('pointerup',()=>dragging=false);
+ head.addEventListener('pointercancel',()=>dragging=false);
+ win.addEventListener('pointerdown',()=>focusWindow(win));
 }
 
-function checkout(){
-  if(cart.length===0){
-    alert('Your bag is empty!');
-    return;
-  }
-  closeCart();
-  document.getElementById('sikeScreen').classList.add('show');
-  cart=[];
-  updateCart();
+/* APP CONTENT */
+function getContent(id){
+ if(id==='files')return `
+  <div class="app-title">My Files</div>
+  <div class="sub">This PC / Home</div>
+  <div class="file-grid">
+   <div class="file-card" onclick="toast('This folder is empty')"><div class="emoji">📁</div><div>Documents</div></div>
+   <div class="file-card" onclick="toast('This folder is empty')"><div class="emoji">🖼️</div><div>Pictures</div></div>
+   <div class="file-card" onclick="toast('This folder is empty')"><div class="emoji">🎵</div><div>Music</div></div>
+   <div class="file-card" onclick="toast('This folder is empty')"><div class="emoji">🎬</div><div>Videos</div></div>
+   <div class="file-card" onclick="toast('This folder is empty')"><div class="emoji">⬇️</div><div>Downloads</div></div>
+   <div class="file-card" onclick="toast('This folder is empty')"><div class="emoji">🗑️</div><div>Recycle Bin</div></div>
+  </div>
+  <p class="sub" style="margin-top:25px">WEBOS demo folders. These are not your real computer files.</p>
+ `;
+ if(id==='notes')return `
+  <div class="app-title">Notes</div>
+  <div class="sub">Your notes are saved automatically in this browser.</div>
+  <textarea id="notesArea" placeholder="Start writing..."></textarea>
+ `;
+ if(id==='browser')return `
+  <div class="app-title">WEBOS Browser</div>
+  <div class="browser-bar">
+   <input class="field" id="browserAddress" value="https://example.com" placeholder="Enter a website URL">
+   <button class="app-btn" id="browserGo">GO</button>
+  </div>
+  <div class="browser-page" id="browserPage">
+   <h2>Welcome to the Web</h2>
+   <p>This demo browser can open websites in a new tab.</p>
+   <p style="margin-top:15px"><a href="https://example.com" target="_blank" rel="noopener">Open Example.com ↗</a></p>
+  </div>
+ `;
+ if(id==='calculator')return `
+  <div class="calc">
+   <div id="calcDisplay">0</div>
+   <button onclick="calcClear()">AC</button>
+   <button onclick="calcBack()">⌫</button>
+   <button class="operator" onclick="calcAdd('%')">%</button>
+   <button class="operator" onclick="calcAdd('/')">÷</button>
+   <button onclick="calcAdd('7')">7</button>
+   <button onclick="calcAdd('8')">8</button>
+   <button onclick="calcAdd('9')">9</button>
+   <button class="operator" onclick="calcAdd('*')">×</button>
+   <button onclick="calcAdd('4')">4</button>
+   <button onclick="calcAdd('5')">5</button>
+   <button onclick="calcAdd('6')">6</button>
+   <button class="operator" onclick="calcAdd('-')">−</button>
+   <button onclick="calcAdd('1')">1</button>
+   <button onclick="calcAdd('2')">2</button>
+   <button onclick="calcAdd('3')">3</button>
+   <button class="operator" onclick="calcAdd('+')">+</button>
+   <button onclick="calcAdd('0')" style="grid-column:span 2">0</button>
+   <button onclick="calcAdd('.')">.</button>
+   <button class="equal" onclick="calcEqual()">=</button>
+  </div>
+ `;
+ if(id==='settings')return `
+  <div class="app-title">Personalization</div>
+  <div class="sub">Make WEBOS yours.</div>
+  <div class="settings-grid">
+   <div class="setting-card">
+    <strong>Appearance</strong>
+    <p class="sub" style="margin-top:8px">Desktop wallpaper</p>
+    <div class="wallpapers">
+     <button class="wall" style="background:linear-gradient(135deg,#10264d,#6d3d8e)" onclick="setWallpaper('gradient1')"></button>
+     <button class="wall" style="background:linear-gradient(135deg,#102c26,#62a68b)" onclick="setWallpaper('gradient2')"></button>
+     <button class="wall" style="background:linear-gradient(135deg,#49211d,#d18b53)" onclick="setWallpaper('gradient3')"></button>
+     <button class="wall" style="background:linear-gradient(135deg,#090909,#555)" onclick="setWallpaper('gradient4')"></button>
+    </div>
+   </div>
+   <div class="setting-card">
+    <strong>Accent Color</strong>
+    <p class="sub" style="margin-top:8px">Choose your color</p>
+    <div class="wallpapers">
+     <button class="wall" style="background:#d9b66f" onclick="setAccent('#d9b66f')"></button>
+     <button class="wall" style="background:#7d9fff" onclick="setAccent('#7d9fff')"></button>
+     <button class="wall" style="background:#a77cff" onclick="setAccent('#a77cff')"></button>
+     <button class="wall" style="background:#65d5aa" onclick="setAccent('#65d5aa')"></button>
+    </div>
+   </div>
+   <div class="setting-card">
+    <strong>System</strong>
+    <p class="sub" style="margin-top:8px">WEBOS version 1.0</p>
+    <p class="sub">Browser-based desktop</p>
+   </div>
+   <div class="setting-card">
+    <strong>Storage</strong>
+    <p class="sub" style="margin-top:8px">Local browser storage</p>
+    <p class="sub">Your notes stay in this browser.</p>
+   </div>
+  </div>
+ `;
+ if(id==='store')return `
+  <div class="app-title">App Store</div>
+  <div class="sub">Discover apps for your WEBOS desktop.</div>
+  <div class="store-grid">
+   <div class="store-card"><div class="emoji">🎨</div><h3>Creative Studio</h3><p>A place for your creative ideas.</p><button class="secondary" onclick="installApp('Creative Studio')">INSTALL</button></div>
+   <div class="store-card"><div class="emoji">📅</div><h3>Calendar</h3><p>Keep track of important dates.</p><button class="secondary" onclick="installApp('Calendar')">INSTALL</button></div>
+   <div class="store-card"><div class="emoji">🎧</div><h3>Music Player</h3><p>Your music, your way.</p><button class="secondary" onclick="installApp('Music Player')">INSTALL</button></div>
+   <div class="store-card"><div class="emoji">🌤️</div><h3>Weather</h3><p>A simple weather dashboard.</p><button class="secondary" onclick="installApp('Weather')">INSTALL</button></div>
+  </div>
+ `;
+ return '';
 }
 
-function closeSike(){
-  document.getElementById('sikeScreen').classList.remove('show');
+/* NOTES */
+function setupNotes(win){
+ const area=win.querySelector('#notesArea');
+ area.value=notesText;
+ area.addEventListener('input',()=>{
+  notesText=area.value;
+  localStorage.setItem('webos-notes',notesText);
+ });
 }
+
+/* BROWSER */
+function setupBrowser(win){
+ const input=win.querySelector('#browserAddress');
+ const go=win.querySelector('#browserGo');
+ function navigate(){
+  let url=input.value.trim();
+  if(!url)return;
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  try{
+   const parsed=new URL(url);
+   if(!['http:','https:'].includes(parsed.protocol))throw new Error();
+   window.open(parsed.href,'_blank','noopener');
+  }catch(e){toast('Please enter a valid web address');}
+ }
+ go.addEventListener('click',navigate);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')navigate()});
+}
+
+/* CALCULATOR */
+let calcExpression='';
+function calcDisplay(){
+ const d=document.getElementById('calcDisplay');
+ if(d)d.textContent=calcExpression||'0';
+}
+function calcAdd(value){
+ if(!/^[0-9.+\-*/%]$/.test(value))return;
+ if(calcExpression.length>35)return;
+ calcExpression+=value;calcDisplay();
+}
+function calcClear(){calcExpression='';calcDisplay()}
+function calcBack(){calcExpression=calcExpression.slice(0,-1);calcDisplay()}
+function calcEqual(){
+ if(!calcExpression)return;
+ if(!/^[0-9+\-*/%.() ]+$/.test(calcExpression)){
+  calcExpression='Error';calcDisplay();calcExpression='';return;
+ }
+ try{
+  const result=Function('"use strict";return ('+calcExpression+')')();
+  if(!Number.isFinite(result))throw new Error();
+  calcExpression=String(Number(result.toFixed(8)));
+ }catch(e){calcExpression='Error'}
+ calcDisplay();
+ if(calcExpression==='Error')calcExpression='';
+}
+
+/* SETTINGS */
+function setWallpaper(choice){
+ const wallpapers={
+  gradient1:'linear-gradient(135deg,#10264d,#6d3d8e)',
+  gradient2:'linear-gradient(135deg,#102c26,#62a68b)',
+  gradient3:'linear-gradient(135deg,#49211d,#d18b53)',
+  gradient4:'linear-gradient(135deg,#090909,#555)'
+ };
+ document.getElementById('desktop').style.background=wallpapers[choice];
+ localStorage.setItem('webos-wallpaper',choice);
+ toast('Wallpaper updated');
+}
+function setAccent(color){
+ document.documentElement.style.setProperty('--accent',color);
+ localStorage.setItem('webos-accent',color);
+ toast('Accent color updated');
+}
+function loadAppearance(){
+ const wallpaper=localStorage.getItem('webos-wallpaper');
+ const accent=localStorage.getItem('webos-accent');
+ if(wallpaper){
+  const map={
+   gradient1:'linear-gradient(135deg,#10264d,#6d3d8e)',
+   gradient2:'linear-gradient(135deg,#102c26,#62a68b)',
+   gradient3:'linear-gradient(135deg,#49211d,#d18b53)',
+   gradient4:'linear-gradient(135deg,#090909,#555)'
+  };
+  document.getElementById('desktop').style.background=map[wallpaper]||'';
+ }
+ if(accent)document.documentElement.style.setProperty('--accent',accent);
+}
+function setupSettings(win){}
+function setupStore(win){}
+function installApp(name){
+ toast(name+' is coming soon!');
+}
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  document.getElementById('start-menu').classList.remove('show');
+ }
+});
+loadAppearance();
 </script>
 </body>
 </html>
