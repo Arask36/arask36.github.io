@@ -1,11 +1,10 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA AI</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -25,6 +24,7 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 .status{font-size:12px;color:#77e7b0;display:flex;align-items:center;gap:7px}
 .dot{width:7px;height:7px;border-radius:50%;background:#55d99a;box-shadow:0 0 10px #55d99a}
 .clear{background:#171c29;border:1px solid var(--line);color:#c4c9d8;padding:9px 13px;border-radius:10px;font-size:12px}
+.clear:hover{border-color:var(--accent);color:white}
 
 main{flex:1;overflow-y:auto;padding:35px 0;scroll-behavior:smooth}
 .welcome{text-align:center;margin:10vh auto 35px;max-width:540px}
@@ -44,14 +44,16 @@ main{flex:1;overflow-y:auto;padding:35px 0;scroll-behavior:smooth}
 .bubble{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#e5e8f2}
 .message.user .bubble{background:#151b29;border:1px solid #252d40;padding:13px 15px;border-radius:4px 14px 14px 14px;display:inline-block}
 .typing{color:var(--muted);font-size:13px}
+#waitingNotice{max-width:780px;margin:12px auto;padding:12px 14px;background:#171525;border:1px solid #393451;border-radius:11px;color:#c9c1ff;font-size:12px;line-height:1.6}
 
 footer{padding:16px 0 22px;border-top:1px solid var(--line);flex-shrink:0}
 .inputbox{max-width:780px;margin:auto;background:#111622;border:1px solid #30394c;border-radius:17px;padding:9px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 10px 40px #0005}
 textarea{flex:1;resize:none;max-height:150px;min-height:43px;background:transparent;border:0;outline:0;color:white;padding:12px;font:14px inherit;line-height:1.5;font-family:inherit}
 textarea::placeholder{color:#70798d}
-.send{width:43px;height:43px;border:0;border-radius:12px;background:linear-gradient(135deg,#9b8cff,#6653e9);color:white;font-size:19px}
+.send{width:43px;height:43px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(135deg,#9b8cff,#6653e9);color:white;font-size:19px}
 .send:disabled{opacity:.4;cursor:default}
 .footnote{text-align:center;color:#646d80;font-size:10px;margin-top:11px}
+.privacy-note{max-width:780px;margin:0 auto 10px;color:#747e93;font-size:10px;text-align:center;line-height:1.5}
 
 /* Authentication */
 #authScreen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:25px}
@@ -77,13 +79,53 @@ textarea::placeholder{color:#70798d}
 .auth-message.success{color:#77e7b0}
 .small-note{font-size:10px;color:#626c80;text-align:center;margin-top:18px;line-height:1.6}
 
-@media(max-width:600px){
+/* ADMIN PANEL */
+.admin-panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:20px 0;overflow:hidden}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.admin-top h2{font-size:20px;margin:0}
+.admin-layout{flex:1;min-height:0;display:grid;grid-template-columns:260px 1fr;gap:15px}
+.admin-users,.admin-chat{min-height:0;background:#10141e;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
+.admin-section-title{padding:15px;border-bottom:1px solid var(--line);font-size:12px;color:#aeb5c8}
+#adminUsers{overflow-y:auto;padding:8px}
+.admin-user{width:100%;text-align:left;padding:12px;border:1px solid transparent;border-radius:10px;background:transparent;color:white;margin-bottom:5px}
+.admin-user:hover,.admin-user.selected{background:#1b2030;border-color:#393451}
+.admin-user strong{display:block;font-size:13px}
+.admin-user small{display:block;color:var(--muted);font-size:11px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-chat-top{padding:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.admin-chat-top strong{font-size:13px}
+.admin-mode{display:flex;align-items:center;gap:8px;color:#b9c0d2;font-size:11px}
+.admin-mode input{accent-color:var(--accent)}
+#adminMessages{flex:1;min-height:0;overflow-y:auto;padding:15px}
+.admin-message{padding:10px 12px;border-radius:11px;background:#171c29;margin-bottom:10px;font-size:12px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.admin-message.user{border-left:3px solid #599bd8}
+.admin-message.assistant{border-left:3px solid #8b7cff}
+.admin-message small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.admin-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.admin-compose textarea{min-height:42px;max-height:100px;background:#090d16;border:1px solid #30394c;border-radius:10px;padding:10px}
+.admin-empty{color:var(--muted);font-size:12px;text-align:center;padding:30px 15px}
+.admin-status{font-size:11px;color:var(--muted);padding:0 12px 10px;min-height:20px}
+
+@media(max-width:650px){
 .app{padding:0 13px}
-header{height:65px}
+header{height:65px;gap:8px}
+.brand{gap:7px}
+.brand h1{font-size:16px}
+.brand small{font-size:8px}
+header>div:last-child{gap:5px!important}
+header .status{display:none}
+header .clear{padding:8px;font-size:10px}
 .welcome{margin-top:8vh}
 .welcome h2{font-size:27px}
 main{padding-top:20px}
 .auth-card{padding:24px 20px}
+.admin-layout{grid-template-columns:115px 1fr;gap:8px}
+.admin-user{padding:9px 6px}
+.admin-user strong{font-size:11px;overflow-wrap:anywhere}
+.admin-user small{font-size:9px}
+.admin-chat-top{padding:10px}
+#adminMessages{padding:9px}
+.admin-compose{padding:8px}
+.admin-top h2{font-size:16px}
 }
 </style>
 </head>
@@ -171,11 +213,52 @@ main{padding-top:20px}
   <div style="display:flex;align-items:center;gap:10px">
     <div class="status"><span class="dot"></span> ONLINE</div>
     <span id="accountName" style="font-size:11px;color:#aeb5c8"></span>
+    <button class="clear hidden" id="adminOpen">Admin</button>
     <button class="clear" id="clear">New chat ↗</button>
     <button class="clear" id="logout">Log out</button>
   </div>
 </header>
 
+<!-- ADMIN PANEL -->
+<section id="adminPanel" class="admin-panel hidden">
+  <div class="admin-top">
+    <h2>NOVA Control Center</h2>
+    <div style="display:flex;gap:8px">
+      <button class="clear" id="refreshAdmin">Refresh</button>
+      <button class="clear" id="closeAdmin">Back to chat</button>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <div class="admin-users">
+      <div class="admin-section-title">NOVA USERS</div>
+      <div id="adminUsers"><div class="admin-empty">Loading users...</div></div>
+    </div>
+
+    <div class="admin-chat">
+      <div class="admin-chat-top">
+        <strong id="adminSelectedName">Select a user</strong>
+        <label class="admin-mode">
+          <input type="checkbox" id="manualToggle" disabled>
+          Manual mode
+        </label>
+      </div>
+
+      <div id="adminMessages">
+        <div class="admin-empty">Select a user to view their conversation.</div>
+      </div>
+
+      <div class="admin-status" id="adminStatus"></div>
+
+      <div class="admin-compose">
+        <textarea id="adminReplyInput" placeholder="Reply as NOVA..." rows="1" disabled></textarea>
+        <button class="send" id="adminSend" disabled>↑</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NORMAL CHAT -->
 <main id="main">
   <section class="welcome" id="welcome">
     <div class="orb">✦</div>
@@ -190,7 +273,14 @@ main{padding-top:20px}
   <div id="messages"></div>
 </main>
 
+<div id="waitingNotice" class="hidden">
+  NOVA is currently in manual mode. Your message has been received and is waiting for a response.
+</div>
+
 <footer>
+  <div class="privacy-note">
+    Your conversations are stored to provide chat history and may be reviewed by the NOVA owner.
+  </div>
   <div class="inputbox">
     <textarea id="input" placeholder="Message NOVA..." rows="1"></textarea>
     <button class="send" id="send" title="Send">↑</button>
@@ -201,8 +291,6 @@ main{padding-top:20px}
 
 <script>
 const API = "https://nova-ai.araskoseoglu36.workers.dev/";
-
-/* REPLACE THESE TWO VALUES */
 const SUPABASE_URL = "https://upzgbaoekgavwdzwmzus.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pyGEuNFr3nOKoO9_KJLVTg_ErtefYKw";
 
@@ -210,12 +298,6 @@ if (!window.supabase) {
   document.getElementById("authMessage").textContent =
     "Could not load the authentication library. Please refresh.";
   throw new Error("Supabase library failed to load.");
-}
-
-if (SUPABASE_URL.includes("YOUR_") || SUPABASE_KEY.includes("YOUR_")) {
-  document.getElementById("authMessage").textContent =
-    "Add your Supabase Project URL and Publishable Key in the code first.";
-  throw new Error("Supabase configuration is missing.");
 }
 
 const client = window.supabase.createClient(
@@ -238,6 +320,37 @@ let session = null;
 let currentUser = null;
 let history = [];
 let busy = false;
+
+let isAdmin = false;
+let adminOpen = false;
+let selectedAdminUser = null;
+let adminUsers = [];
+let chatPoller = null;
+let adminPoller = null;
+let lastAdminMessageCount = -1;
+
+function apiHeaders() {
+  return {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer " + session.access_token
+  };
+}
+
+async function apiPost(path, body = {}) {
+  const response = await fetch(API + path.replace(/^\//, ""), {
+    method: "POST",
+    headers: apiHeaders(),
+    body: JSON.stringify(body)
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed (" + response.status + ")");
+  }
+
+  return data;
+}
 
 function message(text, type = "") {
   $("authMessage").textContent = text;
@@ -271,7 +384,6 @@ function setMode(next) {
 
   $("usernameField").classList.toggle("hidden", mode !== "signup");
   $("ownerField").classList.toggle("hidden", mode !== "signup");
-
   $("socialButtons").classList.toggle("hidden", mode === "signup");
   $("orDivider").classList.toggle("hidden", mode === "signup");
 
@@ -328,11 +440,7 @@ async function emailAuthentication() {
         throw new Error("Enter your private owner registration code.");
       }
 
-      const { data, error } = await client.auth.signUp({
-        email,
-        password
-      });
-
+      const { data, error } = await client.auth.signUp({ email, password });
       if (error) throw error;
 
       if (data.session) {
@@ -343,11 +451,7 @@ async function emailAuthentication() {
       }
 
     } else {
-      const { data, error } = await client.auth.signInWithPassword({
-        email,
-        password
-      });
-
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
 
       session = data.session;
@@ -366,52 +470,27 @@ $("emailBtn").addEventListener("click", emailAuthentication);
 async function createProfile(username, ownerCode) {
   profileMessage("Creating your profile...");
 
-  const response = await fetch(API + "profile", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + session.access_token
-    },
-    body: JSON.stringify({ username, ownerCode })
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    profileMessage(data.error || "Could not create profile.", "error");
-    return;
-  }
+  const data = await apiPost("profile", { username, ownerCode });
 
   currentUser = data.user;
-  enterApp();
+  await enterApp();
 }
 
 async function loadProfile() {
   if (!session) return;
 
   try {
-    const response = await fetch(API + "me", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + session.access_token
-      },
-      body: JSON.stringify({})
-    });
+    const data = await apiPost("me", {});
 
-    const data = await response.json();
+    currentUser = data.user;
+    await enterApp();
 
-    if (response.status === 404 && data.needsProfile) {
+  } catch (error) {
+    if (error.message.includes("finish setting up")) {
       showProfileSetup();
       return;
     }
 
-    if (!response.ok) throw new Error(data.error || "Could not load profile.");
-
-    currentUser = data.user;
-    enterApp();
-
-  } catch (error) {
     showAuth();
     message(error.message, "error");
   }
@@ -449,39 +528,56 @@ $("profileBtn").addEventListener("click", async () => {
   }
 });
 
+function stopPolling() {
+  if (chatPoller) clearInterval(chatPoller);
+  if (adminPoller) clearInterval(adminPoller);
+  chatPoller = null;
+  adminPoller = null;
+}
+
 function showAuth() {
+  stopPolling();
   $("app").classList.add("hidden");
   $("profileScreen").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
 }
 
-function enterApp() {
+async function enterApp() {
   $("authScreen").classList.add("hidden");
   $("profileScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
 
   $("accountName").textContent = currentUser.username;
 
-  // Separate chat history for every account on this browser.
-  const historyKey = "nova-history-" + session.user.id;
+  history = [];
+  await loadChatHistory();
+
+  // Check admin access on the server.
+  isAdmin = false;
+  $("adminOpen").classList.add("hidden");
 
   try {
-    const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
-    history = Array.isArray(saved) ? saved.slice(-40) : [];
+    await apiPost("admin/users", {});
+    isAdmin = true;
+    $("adminOpen").classList.remove("hidden");
   } catch {
-    history = [];
+    isAdmin = false;
   }
 
-  render();
+  startChatPolling();
 }
 
 async function logout() {
   if (busy) return;
 
+  stopPolling();
   await client.auth.signOut();
+
   session = null;
   currentUser = null;
   history = [];
+  isAdmin = false;
+  adminOpen = false;
 
   showAuth();
   setMode("login");
@@ -492,6 +588,7 @@ $("logout").addEventListener("click", logout);
 
 function save() {
   if (!session) return;
+
   localStorage.setItem(
     "nova-history-" + session.user.id,
     JSON.stringify(history)
@@ -527,6 +624,33 @@ function render() {
   });
 
   $("main").scrollTop = $("main").scrollHeight;
+}
+
+async function loadChatHistory() {
+  if (!session) return;
+
+  try {
+    const data = await apiPost("chat/messages", {});
+    history = (data.messages || []).map(m => ({
+      role: m.role,
+      content: m.content
+    }));
+
+    render();
+    $("waitingNotice").classList.toggle("hidden", !data.manual);
+
+  } catch (error) {
+    console.error("Could not load chat history:", error);
+  }
+}
+
+function startChatPolling() {
+  stopPolling();
+
+  chatPoller = setInterval(async () => {
+    if (!session || adminOpen || busy) return;
+    await loadChatHistory();
+  }, 4000);
 }
 
 function showTyping() {
@@ -569,32 +693,26 @@ async function chat(text) {
   save();
 
   try {
-    const response = await fetch(API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + session.access_token
-      },
-      body: JSON.stringify({
-        messages: history.slice(-20)
-      })
+    const data = await apiPost("", {
+      messages: history.slice(-20)
     });
 
-    const data = await response.json();
+    $("typing")?.remove();
 
-    if (!response.ok) {
-      if (response.status === 401) {
-        throw new Error("Your session expired. Please sign in again.");
-      }
-      throw new Error(data.error || "Request failed (" + response.status + ")");
+    if (data.manual) {
+      $("waitingNotice").classList.remove("hidden");
+      await loadChatHistory();
+    } else {
+      if (!data.reply) throw new Error("NOVA returned an empty response.");
+
+      history.push({ role: "assistant", content: data.reply });
+      $("waitingNotice").classList.add("hidden");
+      save();
     }
 
-    if (!data.reply) throw new Error("NOVA returned an empty response.");
-
-    history.push({ role: "assistant", content: data.reply });
-    save();
-
   } catch (error) {
+    $("typing")?.remove();
+
     history.push({
       role: "assistant",
       content: "I couldn't connect properly. Error: " + error.message
@@ -634,9 +752,7 @@ $("input").addEventListener("keydown", event => {
 });
 
 document.querySelectorAll("[data-prompt]").forEach(button => {
-  button.addEventListener("click", () => {
-    chat(button.dataset.prompt);
-  });
+  button.addEventListener("click", () => chat(button.dataset.prompt));
 });
 
 $("clear").addEventListener("click", () => {
@@ -644,9 +760,244 @@ $("clear").addEventListener("click", () => {
   history = [];
   save();
   render();
+  // This clears the local display only. It does not delete database history.
 });
 
-// Restore a session after a page reload.
+/* ADMIN PANEL */
+
+function setAdminStatus(text) {
+  $("adminStatus").textContent = text;
+}
+
+async function loadAdminUsers() {
+  if (!isAdmin || !session) return;
+
+  try {
+    const data = await apiPost("admin/users", {});
+    adminUsers = data.users || [];
+
+    $("adminUsers").replaceChildren();
+
+    if (!adminUsers.length) {
+      $("adminUsers").innerHTML =
+        '<div class="admin-empty">No users found.</div>';
+      return;
+    }
+
+    adminUsers.forEach(user => {
+      const button = document.createElement("button");
+      button.className = "admin-user" +
+        (selectedAdminUser === user.auth_user_id ? " selected" : "");
+
+      const name = document.createElement("strong");
+      name.textContent = user.username;
+
+      const preview = document.createElement("small");
+      preview.textContent = user.last_message || "No messages yet";
+
+      const modeLabel = document.createElement("small");
+      modeLabel.textContent = Number(user.manual_mode) === 1
+        ? "● Manual mode"
+        : "● AI mode";
+      modeLabel.style.color = Number(user.manual_mode) === 1
+        ? "#c3a6ff"
+        : "#77e7b0";
+
+      button.append(name, preview, modeLabel);
+      button.addEventListener("click", () => selectAdminUser(user));
+      $("adminUsers").append(button);
+    });
+
+  } catch (error) {
+    $("adminUsers").innerHTML =
+      '<div class="admin-empty">Could not load users: ' +
+      escapeHTML(error.message) + '</div>';
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+async function selectAdminUser(user) {
+  selectedAdminUser = user.auth_user_id;
+
+  $("adminSelectedName").textContent = user.username;
+  $("manualToggle").disabled = false;
+  $("manualToggle").checked = Number(user.manual_mode) === 1;
+  $("adminReplyInput").disabled = false;
+  $("adminSend").disabled = false;
+
+  lastAdminMessageCount = -1;
+
+  await loadAdminMessages();
+  await loadAdminUsers();
+}
+
+async function loadAdminMessages() {
+  if (!selectedAdminUser || !isAdmin) return;
+
+  try {
+    const data = await apiPost("admin/messages", {
+      userId: selectedAdminUser
+    });
+
+    const messages = data.messages || [];
+
+    if (messages.length === lastAdminMessageCount) return;
+
+    lastAdminMessageCount = messages.length;
+    const container = $("adminMessages");
+    container.replaceChildren();
+
+    if (!messages.length) {
+      container.innerHTML =
+        '<div class="admin-empty">This user has no messages yet.</div>';
+      return;
+    }
+
+    messages.forEach(msg => {
+      const item = document.createElement("div");
+      item.className = "admin-message " + msg.role;
+
+      const label = document.createElement("small");
+      label.textContent = msg.role === "user" ? "USER" : "NOVA";
+
+      const content = document.createElement("div");
+      content.textContent = msg.content;
+
+      item.append(label, content);
+      container.append(item);
+    });
+
+    container.scrollTop = container.scrollHeight;
+
+  } catch (error) {
+    setAdminStatus(error.message);
+  }
+}
+
+$("manualToggle").addEventListener("change", async () => {
+  if (!selectedAdminUser) return;
+
+  $("manualToggle").disabled = true;
+
+  try {
+    const data = await apiPost("admin/mode", {
+      userId: selectedAdminUser,
+      manual: $("manualToggle").checked
+    });
+
+    $("manualToggle").checked = data.manual;
+    setAdminStatus(data.manual
+      ? "Manual mode enabled. NOVA AI is paused for this user."
+      : "AI mode enabled. NOVA will answer this user again.");
+
+    await loadAdminUsers();
+
+  } catch (error) {
+    $("manualToggle").checked = !$("manualToggle").checked;
+    setAdminStatus("Error: " + error.message);
+  }
+
+  $("manualToggle").disabled = false;
+});
+
+async function sendAdminReply() {
+  const content = $("adminReplyInput").value.trim();
+
+  if (!selectedAdminUser || !content) return;
+
+  $("adminSend").disabled = true;
+
+  try {
+    await apiPost("admin/reply", {
+      userId: selectedAdminUser,
+      content
+    });
+
+    $("adminReplyInput").value = "";
+    setAdminStatus("Reply sent as NOVA.");
+
+    lastAdminMessageCount = -1;
+    await loadAdminMessages();
+    await loadAdminUsers();
+
+  } catch (error) {
+    setAdminStatus("Error: " + error.message);
+  }
+
+  $("adminSend").disabled = false;
+}
+
+$("adminSend").addEventListener("click", sendAdminReply);
+
+$("adminReplyInput").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendAdminReply();
+  }
+});
+
+async function openAdminPanel() {
+  if (!isAdmin) return;
+
+  adminOpen = true;
+  $("main").classList.add("hidden");
+  $("waitingNotice").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+
+  $("input").disabled = true;
+  $("send").disabled = true;
+
+  await loadAdminUsers();
+
+  if (selectedAdminUser) {
+    const selected = adminUsers.find(
+      user => user.auth_user_id === selectedAdminUser
+    );
+
+    if (selected) await selectAdminUser(selected);
+  }
+
+  if (adminPoller) clearInterval(adminPoller);
+
+  adminPoller = setInterval(async () => {
+    if (!adminOpen) return;
+    await loadAdminMessages();
+    await loadAdminUsers();
+  }, 4000);
+}
+
+function closeAdminPanel() {
+  adminOpen = false;
+
+  if (adminPoller) clearInterval(adminPoller);
+  adminPoller = null;
+
+  $("adminPanel").classList.add("hidden");
+  $("main").classList.remove("hidden");
+  $("input").disabled = false;
+  $("send").disabled = false;
+
+  loadChatHistory();
+}
+
+$("adminOpen").addEventListener("click", openAdminPanel);
+$("closeAdmin").addEventListener("click", closeAdminPanel);
+$("refreshAdmin").addEventListener("click", async () => {
+  await loadAdminUsers();
+  await loadAdminMessages();
+});
+
+/* AUTH SESSION RESTORATION */
+
 async function initialize() {
   const { data, error } = await client.auth.getSession();
 
@@ -664,13 +1015,13 @@ client.auth.onAuthStateChange((event, newSession) => {
     session = null;
     currentUser = null;
     history = [];
+    isAdmin = false;
     showAuth();
     return;
   }
 
   if (event === "SIGNED_IN" && newSession) {
     session = newSession;
-    // Allow Supabase's auth callback to finish before making API calls.
     setTimeout(() => {
       if (session) loadProfile();
     }, 0);
@@ -685,4 +1036,3 @@ initialize();
 </script>
 </body>
 </html>
-```
