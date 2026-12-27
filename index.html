@@ -1,15 +1,21 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#080a10;--panel:#10141e;--line:#252c3b;--text:#f4f6ff;--muted:#858da2;--accent:#8b7cff}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;height:100dvh;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100dvh}
 button{font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.hidden{display:none!important}
+
 .app{height:100dvh;display:flex;flex-direction:column;max-width:1100px;margin:auto;padding:0 22px}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-shrink:0}
 .brand{display:flex;align-items:center;gap:12px}
@@ -19,6 +25,7 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 .status{font-size:12px;color:#77e7b0;display:flex;align-items:center;gap:7px}
 .dot{width:7px;height:7px;border-radius:50%;background:#55d99a;box-shadow:0 0 10px #55d99a}
 .clear{background:#171c29;border:1px solid var(--line);color:#c4c9d8;padding:9px 13px;border-radius:10px;font-size:12px}
+
 main{flex:1;overflow-y:auto;padding:35px 0;scroll-behavior:smooth}
 .welcome{text-align:center;margin:10vh auto 35px;max-width:540px}
 .orb{width:75px;height:75px;border-radius:25px;margin:auto auto 23px;background:radial-gradient(circle at 30% 25%,#c2b9ff,#6c57ed 60%,#29205e);box-shadow:0 0 70px #7864ff55;display:grid;place-items:center;font-size:34px}
@@ -27,6 +34,7 @@ main{flex:1;overflow-y:auto;padding:35px 0;scroll-behavior:smooth}
 .suggestions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .suggestions button{background:#121725;border:1px solid var(--line);color:#cbd0df;border-radius:12px;padding:11px 14px;font-size:12px}
 .suggestions button:hover{border-color:var(--accent);color:white}
+
 #messages{max-width:780px;margin:auto}
 .message{display:flex;gap:13px;margin:22px 0;align-items:flex-start}
 .avatar{width:33px;height:33px;flex-shrink:0;border-radius:11px;display:grid;place-items:center;font-size:14px;background:#282344}
@@ -36,6 +44,7 @@ main{flex:1;overflow-y:auto;padding:35px 0;scroll-behavior:smooth}
 .bubble{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#e5e8f2}
 .message.user .bubble{background:#151b29;border:1px solid #252d40;padding:13px 15px;border-radius:4px 14px 14px 14px;display:inline-block}
 .typing{color:var(--muted);font-size:13px}
+
 footer{padding:16px 0 22px;border-top:1px solid var(--line);flex-shrink:0}
 .inputbox{max-width:780px;margin:auto;background:#111622;border:1px solid #30394c;border-radius:17px;padding:9px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 10px 40px #0005}
 textarea{flex:1;resize:none;max-height:150px;min-height:43px;background:transparent;border:0;outline:0;color:white;padding:12px;font:14px inherit;line-height:1.5;font-family:inherit}
@@ -43,19 +52,127 @@ textarea::placeholder{color:#70798d}
 .send{width:43px;height:43px;border:0;border-radius:12px;background:linear-gradient(135deg,#9b8cff,#6653e9);color:white;font-size:19px}
 .send:disabled{opacity:.4;cursor:default}
 .footnote{text-align:center;color:#646d80;font-size:10px;margin-top:11px}
-@media(max-width:600px){.app{padding:0 13px}header{height:65px}.welcome{margin-top:8vh}.welcome h2{font-size:27px}main{padding-top:20px}}
+
+/* Authentication */
+#authScreen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:25px}
+.auth-card{width:100%;max-width:410px;background:#10141e;border:1px solid #252c3b;border-radius:22px;padding:30px;box-shadow:0 20px 80px #0008}
+.auth-logo{width:58px;height:58px;border-radius:19px;background:linear-gradient(135deg,#a99aff,#6552e8);display:grid;place-items:center;font-size:27px;margin:0 auto 18px;box-shadow:0 0 40px #8170ff44}
+.auth-card h2{text-align:center;font-size:25px;margin:0 0 8px}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 25px;line-height:1.6}
+.auth-tabs{display:flex;background:#090d16;padding:4px;border-radius:11px;margin-bottom:20px}
+.auth-tabs button{flex:1;background:transparent;border:0;color:var(--muted);padding:10px;border-radius:8px;font-size:13px}
+.auth-tabs button.active{background:#242039;color:white}
+.field{margin:13px 0}
+.field label{display:block;color:#aeb5c8;font-size:12px;margin-bottom:8px}
+.field input{width:100%;background:#090d16;border:1px solid #30394c;border-radius:10px;padding:13px;color:white;font-size:14px;outline:none}
+.field input:focus{border-color:var(--accent)}
+.primary,.social{width:100%;padding:13px;border-radius:11px;font-size:13px;font-weight:600}
+.primary{border:0;background:linear-gradient(135deg,#9b8cff,#6653e9);color:white;margin-top:10px}
+.social{background:#171c29;border:1px solid #30394c;color:white;margin-bottom:10px}
+.social:hover{border-color:var(--accent)}
+.or{display:flex;align-items:center;gap:12px;color:#687186;font-size:11px;margin:19px 0}
+.or:before,.or:after{content:"";height:1px;background:#252c3b;flex:1}
+.auth-message{font-size:12px;line-height:1.6;color:#c4c9d8;margin-top:15px;text-align:center;min-height:18px}
+.auth-message.error{color:#ff8585}
+.auth-message.success{color:#77e7b0}
+.small-note{font-size:10px;color:#626c80;text-align:center;margin-top:18px;line-height:1.6}
+
+@media(max-width:600px){
+.app{padding:0 13px}
+header{height:65px}
+.welcome{margin-top:8vh}
+.welcome h2{font-size:27px}
+main{padding-top:20px}
+.auth-card{padding:24px 20px}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
+
+<!-- LOGIN SCREEN -->
+<section id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">✦</div>
+    <h2 id="authTitle">Welcome to NOVA</h2>
+    <p class="auth-sub" id="authSubtitle">Sign in to your personal AI assistant.</p>
+
+    <div id="authTabs" class="auth-tabs">
+      <button id="loginTab" class="active">Sign in</button>
+      <button id="signupTab">Create account</button>
+    </div>
+
+    <div id="socialButtons">
+      <button class="social" id="googleBtn">Continue with Google</button>
+      <button class="social" id="githubBtn">Continue with GitHub</button>
+    </div>
+
+    <div class="or" id="orDivider">OR WITH EMAIL</div>
+
+    <div id="emailFields">
+      <div class="field hidden" id="usernameField">
+        <label>Choose a NOVA username</label>
+        <input id="username" maxlength="24" placeholder="Your username">
+      </div>
+
+      <div class="field hidden" id="ownerField">
+        <label>Owner registration code (only for Aras)</label>
+        <input id="ownerCode" type="password" placeholder="Private owner code">
+      </div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Your password">
+      </div>
+
+      <button class="primary" id="emailBtn">Sign in</button>
+    </div>
+
+    <div class="auth-message" id="authMessage"></div>
+    <div class="small-note">NOVA AI · Your personal AI assistant</div>
+  </div>
+</section>
+
+<!-- PROFILE SETUP -->
+<section id="profileScreen" class="hidden" style="min-height:100dvh;align-items:center;justify-content:center;padding:25px">
+  <div class="auth-card">
+    <div class="auth-logo">✦</div>
+    <h2>Set up your NOVA profile</h2>
+    <p class="auth-sub">Choose the username NOVA will use for you.</p>
+
+    <div class="field">
+      <label>NOVA username</label>
+      <input id="profileUsername" maxlength="24" placeholder="Choose a username">
+    </div>
+
+    <div class="field">
+      <label>Owner registration code (only if choosing Aras)</label>
+      <input id="profileOwnerCode" type="password" placeholder="Leave empty unless you're Aras">
+    </div>
+
+    <button class="primary" id="profileBtn">Create profile</button>
+    <div class="auth-message" id="profileMessage"></div>
+  </div>
+</section>
+
+<!-- NOVA APP -->
+<div class="app hidden" id="app">
 <header>
   <div class="brand">
     <div class="logo">✦</div>
     <div><h1>NOVA</h1><small>ARTIFICIAL INTELLIGENCE</small></div>
   </div>
-  <div style="display:flex;align-items:center;gap:15px">
+
+  <div style="display:flex;align-items:center;gap:10px">
     <div class="status"><span class="dot"></span> ONLINE</div>
+    <span id="accountName" style="font-size:11px;color:#aeb5c8"></span>
     <button class="clear" id="clear">New chat ↗</button>
+    <button class="clear" id="logout">Log out</button>
   </div>
 </header>
 
@@ -85,27 +202,305 @@ textarea::placeholder{color:#70798d}
 <script>
 const API = "https://nova-ai.araskoseoglu36.workers.dev/";
 
-const input = document.getElementById("input");
-const send = document.getElementById("send");
-const messagesEl = document.getElementById("messages");
-const main = document.getElementById("main");
-const welcome = document.getElementById("welcome");
+/* REPLACE THESE TWO VALUES */
+const SUPABASE_URL = "https://upzgbaoekgavwdzwmzus.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_pyGEuNFr3nOKoO9_KJLVTg_ErtefYKw";
 
+if (!window.supabase) {
+  document.getElementById("authMessage").textContent =
+    "Could not load the authentication library. Please refresh.";
+  throw new Error("Supabase library failed to load.");
+}
+
+if (SUPABASE_URL.includes("YOUR_") || SUPABASE_KEY.includes("YOUR_")) {
+  document.getElementById("authMessage").textContent =
+    "Add your Supabase Project URL and Publishable Key in the code first.";
+  throw new Error("Supabase configuration is missing.");
+}
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      storage: window.sessionStorage,
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+const $ = id => document.getElementById(id);
+
+let mode = "login";
+let session = null;
+let currentUser = null;
 let history = [];
 let busy = false;
 
-try {
-  const saved = JSON.parse(localStorage.getItem("nova-history") || "[]");
-  if (Array.isArray(saved)) history = saved.slice(-40);
-} catch {}
+function message(text, type = "") {
+  $("authMessage").textContent = text;
+  $("authMessage").className = "auth-message " + type;
+}
+
+function profileMessage(text, type = "") {
+  $("profileMessage").textContent = text;
+  $("profileMessage").className = "auth-message " + type;
+}
+
+function setMode(next) {
+  mode = next;
+
+  $("loginTab").classList.toggle("active", mode === "login");
+  $("signupTab").classList.toggle("active", mode === "signup");
+
+  $("authTitle").textContent =
+    mode === "login" ? "Welcome to NOVA" : "Create your account";
+
+  $("authSubtitle").textContent =
+    mode === "login"
+      ? "Sign in to your personal AI assistant."
+      : "Create an account to start using NOVA.";
+
+  $("emailBtn").textContent =
+    mode === "login" ? "Sign in" : "Create account";
+
+  $("password").autocomplete =
+    mode === "login" ? "current-password" : "new-password";
+
+  $("usernameField").classList.toggle("hidden", mode !== "signup");
+  $("ownerField").classList.toggle("hidden", mode !== "signup");
+
+  $("socialButtons").classList.toggle("hidden", mode === "signup");
+  $("orDivider").classList.toggle("hidden", mode === "signup");
+
+  message("");
+}
+
+$("loginTab").addEventListener("click", () => setMode("login"));
+$("signupTab").addEventListener("click", () => setMode("signup"));
+
+async function socialLogin(provider) {
+  message("Connecting to " + provider + "...");
+
+  const { error } = await client.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  if (error) message(error.message, "error");
+}
+
+$("googleBtn").addEventListener("click", () => socialLogin("google"));
+$("githubBtn").addEventListener("click", () => socialLogin("github"));
+
+async function emailAuthentication() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    message("Enter your email and password.", "error");
+    return;
+  }
+
+  $("emailBtn").disabled = true;
+
+  try {
+    if (mode === "signup") {
+      const username = $("username").value.trim();
+
+      if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+        throw new Error("Username must be 3–24 characters and use letters, numbers or underscores.");
+      }
+
+      if (password.length < 8) {
+        throw new Error("Password must contain at least 8 characters.");
+      }
+
+      const ownerCode = username.toLowerCase() === "aras"
+        ? $("ownerCode").value
+        : "";
+
+      if (username.toLowerCase() === "aras" && !ownerCode) {
+        throw new Error("Enter your private owner registration code.");
+      }
+
+      const { data, error } = await client.auth.signUp({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        session = data.session;
+        await createProfile(username, ownerCode);
+      } else {
+        message("Account created! Check your email to confirm your address, then sign in.", "success");
+      }
+
+    } else {
+      const { data, error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      session = data.session;
+      await loadProfile();
+    }
+
+  } catch (error) {
+    message(error.message || "Authentication failed.", "error");
+  } finally {
+    $("emailBtn").disabled = false;
+  }
+}
+
+$("emailBtn").addEventListener("click", emailAuthentication);
+
+async function createProfile(username, ownerCode) {
+  profileMessage("Creating your profile...");
+
+  const response = await fetch(API + "profile", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + session.access_token
+    },
+    body: JSON.stringify({ username, ownerCode })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    profileMessage(data.error || "Could not create profile.", "error");
+    return;
+  }
+
+  currentUser = data.user;
+  enterApp();
+}
+
+async function loadProfile() {
+  if (!session) return;
+
+  try {
+    const response = await fetch(API + "me", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + session.access_token
+      },
+      body: JSON.stringify({})
+    });
+
+    const data = await response.json();
+
+    if (response.status === 404 && data.needsProfile) {
+      showProfileSetup();
+      return;
+    }
+
+    if (!response.ok) throw new Error(data.error || "Could not load profile.");
+
+    currentUser = data.user;
+    enterApp();
+
+  } catch (error) {
+    showAuth();
+    message(error.message, "error");
+  }
+}
+
+function showProfileSetup() {
+  $("authScreen").classList.add("hidden");
+  $("app").classList.add("hidden");
+  $("profileScreen").classList.remove("hidden");
+  $("profileScreen").style.display = "flex";
+}
+
+$("profileBtn").addEventListener("click", async () => {
+  const username = $("profileUsername").value.trim();
+  const ownerCode = $("profileOwnerCode").value;
+
+  if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+    profileMessage("Username must be 3–24 characters and use letters, numbers or underscores.", "error");
+    return;
+  }
+
+  if (username.toLowerCase() === "aras" && !ownerCode) {
+    profileMessage("Enter your private owner registration code.", "error");
+    return;
+  }
+
+  $("profileBtn").disabled = true;
+
+  try {
+    await createProfile(username, ownerCode);
+  } catch (error) {
+    profileMessage(error.message, "error");
+  } finally {
+    $("profileBtn").disabled = false;
+  }
+});
+
+function showAuth() {
+  $("app").classList.add("hidden");
+  $("profileScreen").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+}
+
+function enterApp() {
+  $("authScreen").classList.add("hidden");
+  $("profileScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+
+  $("accountName").textContent = currentUser.username;
+
+  // Separate chat history for every account on this browser.
+  const historyKey = "nova-history-" + session.user.id;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
+    history = Array.isArray(saved) ? saved.slice(-40) : [];
+  } catch {
+    history = [];
+  }
+
+  render();
+}
+
+async function logout() {
+  if (busy) return;
+
+  await client.auth.signOut();
+  session = null;
+  currentUser = null;
+  history = [];
+
+  showAuth();
+  setMode("login");
+  message("You have signed out.", "success");
+}
+
+$("logout").addEventListener("click", logout);
 
 function save() {
-  localStorage.setItem("nova-history", JSON.stringify(history));
+  if (!session) return;
+  localStorage.setItem(
+    "nova-history-" + session.user.id,
+    JSON.stringify(history)
+  );
 }
 
 function render() {
-  messagesEl.replaceChildren();
-  welcome.style.display = history.length ? "none" : "block";
+  $("messages").replaceChildren();
+  $("welcome").style.display = history.length ? "none" : "block";
 
   history.forEach(msg => {
     const row = document.createElement("div");
@@ -128,10 +523,10 @@ function render() {
 
     content.append(name, bubble);
     row.append(avatar, content);
-    messagesEl.append(row);
+    $("messages").append(row);
   });
 
-  main.scrollTop = main.scrollHeight;
+  $("main").scrollTop = $("main").scrollHeight;
 }
 
 function showTyping() {
@@ -156,91 +551,138 @@ function showTyping() {
 
   content.append(name, bubble);
   row.append(avatar, content);
-  messagesEl.append(row);
-  main.scrollTop = main.scrollHeight;
+  $("messages").append(row);
+
+  $("main").scrollTop = $("main").scrollHeight;
 }
 
 async function chat(text) {
-  if (busy || !text.trim()) return;
+  if (busy || !text.trim() || !session) return;
 
   busy = true;
-  send.disabled = true;
-  input.disabled = true;
+  $("send").disabled = true;
+  $("input").disabled = true;
 
-  history.push({role:"user",content:text.trim()});
+  history.push({ role: "user", content: text.trim() });
   render();
   showTyping();
   save();
 
   try {
     const response = await fetch(API, {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:history.slice(-20)})
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + session.access_token
+      },
+      body: JSON.stringify({
+        messages: history.slice(-20)
+      })
     });
 
     const data = await response.json();
 
     if (!response.ok) {
+      if (response.status === 401) {
+        throw new Error("Your session expired. Please sign in again.");
+      }
       throw new Error(data.error || "Request failed (" + response.status + ")");
     }
 
     if (!data.reply) throw new Error("NOVA returned an empty response.");
 
-    history.push({role:"assistant",content:data.reply});
+    history.push({ role: "assistant", content: data.reply });
     save();
 
   } catch (error) {
     history.push({
-      role:"assistant",
-      content:"I couldn't connect properly. Error: " + error.message
+      role: "assistant",
+      content: "I couldn't connect properly. Error: " + error.message
     });
     save();
   }
 
   busy = false;
-  send.disabled = false;
-  input.disabled = false;
+  $("send").disabled = false;
+  $("input").disabled = false;
   render();
-  input.focus();
+  $("input").focus();
 }
 
 function submit() {
-  const text = input.value.trim();
+  const text = $("input").value.trim();
   if (!text || busy) return;
-  input.value = "";
-  input.style.height = "43px";
+
+  $("input").value = "";
+  $("input").style.height = "43px";
   chat(text);
 }
 
-send.addEventListener("click",submit);
+$("send").addEventListener("click", submit);
 
-input.addEventListener("input",()=>{
-  input.style.height = "43px";
-  input.style.height = Math.min(input.scrollHeight,150) + "px";
+$("input").addEventListener("input", () => {
+  $("input").style.height = "43px";
+  $("input").style.height =
+    Math.min($("input").scrollHeight, 150) + "px";
 });
 
-input.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.shiftKey){
-    e.preventDefault();
+$("input").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
     submit();
   }
 });
 
-document.querySelectorAll("[data-prompt]").forEach(button=>{
-  button.addEventListener("click",()=>{
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
     chat(button.dataset.prompt);
   });
 });
 
-document.getElementById("clear").addEventListener("click",()=>{
-  if(busy)return;
-  history=[];
+$("clear").addEventListener("click", () => {
+  if (busy) return;
+  history = [];
   save();
   render();
 });
 
-render();
+// Restore a session after a page reload.
+async function initialize() {
+  const { data, error } = await client.auth.getSession();
+
+  if (error || !data.session) {
+    showAuth();
+    return;
+  }
+
+  session = data.session;
+  await loadProfile();
+}
+
+client.auth.onAuthStateChange((event, newSession) => {
+  if (event === "SIGNED_OUT") {
+    session = null;
+    currentUser = null;
+    history = [];
+    showAuth();
+    return;
+  }
+
+  if (event === "SIGNED_IN" && newSession) {
+    session = newSession;
+    // Allow Supabase's auth callback to finish before making API calls.
+    setTimeout(() => {
+      if (session) loadProfile();
+    }, 0);
+  }
+
+  if (event === "TOKEN_REFRESHED" && newSession) {
+    session = newSession;
+  }
+});
+
+initialize();
 </script>
 </body>
 </html>
+```
