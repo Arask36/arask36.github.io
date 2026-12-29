@@ -8,62 +8,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
-
-/* NOVA IMAGE GENERATOR */
-.image-modal{
-  position:fixed;
-  inset:0;
-  z-index:110;
-  background:#000c;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.image-card{
-  width:100%;
-  max-width:540px;
-  max-height:90dvh;
-  overflow-y:auto;
-  background:#10141e;
-  border:1px solid #30394c;
-  border-radius:20px;
-  padding:24px;
-}
-.image-card h2{font-size:20px;margin:0}
-.image-card textarea{
-  width:100%;
-  min-height:100px;
-  background:#090d16;
-  border:1px solid #30394c;
-  border-radius:11px;
-  padding:13px;
-  margin-top:18px;
-  color:white;
-  font:14px inherit;
-}
-.image-card textarea:focus{border-color:var(--accent)}
-.image-preview{
-  width:100%;
-  margin-top:18px;
-  border-radius:13px;
-  overflow:hidden;
-}
-.image-preview img{width:100%;display:block}
-.image-actions{
-  display:flex;
-  justify-content:flex-end;
-  gap:9px;
-  margin-top:15px;
-}
-.image-status{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:12px;
-}
-
-
 *{box-sizing:border-box}
 :root{--bg:#080a10;--panel:#10141e;--line:#252c3b;--text:#f4f6ff;--muted:#858da2;--accent:#8b7cff}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100dvh}
@@ -136,6 +80,71 @@ textarea::placeholder{color:#70798d}
 .auth-message.success{color:#77e7b0}
 .small-note{font-size:10px;color:#626c80;text-align:center;margin-top:18px;line-height:1.6}
 
+/* NOVA DESKTOP DOWNLOAD */
+.desktop-download-card{
+  margin:22px auto 0;
+  max-width:340px;
+  padding:16px;
+  background:linear-gradient(135deg,#17172b,#111622);
+  border:1px solid #393451;
+  border-radius:15px;
+  text-align:left;
+}
+.desktop-download-card h3{font-size:14px;margin:0 0 7px}
+.desktop-download-card p{color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 13px}
+.desktop-download-card button{
+  width:100%;
+  padding:11px;
+  background:linear-gradient(135deg,#9b8cff,#6653e9);
+  border:0;
+  border-radius:10px;
+  color:white;
+  font-weight:600;
+}
+.desktop-modal{
+  position:fixed;
+  inset:0;
+  z-index:150;
+  background:#000c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.desktop-modal-card{
+  width:100%;
+  max-width:410px;
+  padding:25px;
+  background:#10141e;
+  border:1px solid #393451;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 20px 80px #000b;
+}
+.desktop-modal-card h2{font-size:21px;margin:10px 0}
+.desktop-modal-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.desktop-modal-icon{font-size:35px;color:#a99aff}
+.desktop-credit{
+  margin:20px 0;
+  padding:12px;
+  background:#171c29;
+  border-radius:10px;
+  color:#b9c0d2;
+  font-size:11px;
+}
+.desktop-download-link{
+  display:block;
+  width:100%;
+  padding:13px;
+  background:linear-gradient(135deg,#9b8cff,#6653e9);
+  color:white;
+  border-radius:11px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+.desktop-close{margin-top:12px;width:100%}
+
 /* PROFILE EDITOR */
 #profileModal{position:fixed;inset:0;background:#000b;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
 .profile-card{width:100%;max-width:430px;background:#10141e;border:1px solid #30394c;border-radius:20px;padding:25px;box-shadow:0 20px 80px #000b}
@@ -156,58 +165,16 @@ textarea::placeholder{color:#70798d}
 .header-avatar{width:28px;height:28px;border-radius:9px;background:#282344;display:grid;place-items:center;overflow:hidden;font-size:12px;flex-shrink:0}
 .header-avatar img{width:100%;height:100%;object-fit:cover}
 
-/* NOVA IMAGE GENERATOR */
-.image-modal{
-  position:fixed;
-  inset:0;
-  z-index:110;
-  background:#000c;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.image-card{
-  width:100%;
-  max-width:540px;
-  max-height:90dvh;
-  overflow-y:auto;
-  background:#10141e;
-  border:1px solid #30394c;
-  border-radius:20px;
-  padding:24px;
-}
+/* IMAGE GENERATOR */
+.image-modal{position:fixed;inset:0;z-index:110;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}
+.image-card{width:100%;max-width:540px;max-height:90dvh;overflow-y:auto;background:#10141e;border:1px solid #30394c;border-radius:20px;padding:24px}
 .image-card h2{font-size:20px;margin:0}
-.image-card textarea{
-  width:100%;
-  min-height:100px;
-  background:#090d16;
-  border:1px solid #30394c;
-  border-radius:11px;
-  padding:13px;
-  margin-top:18px;
-  color:white;
-  font:14px inherit;
-}
+.image-card textarea{width:100%;min-height:100px;background:#090d16;border:1px solid #30394c;border-radius:11px;padding:13px;margin-top:18px;color:white;font:14px inherit}
 .image-card textarea:focus{border-color:var(--accent)}
-.image-preview{
-  width:100%;
-  margin-top:18px;
-  border-radius:13px;
-  overflow:hidden;
-}
+.image-preview{width:100%;margin-top:18px;border-radius:13px;overflow:hidden}
 .image-preview img{width:100%;display:block}
-.image-actions{
-  display:flex;
-  justify-content:flex-end;
-  gap:9px;
-  margin-top:15px;
-}
-.image-status{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:12px;
-}
+.image-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+.image-status{color:var(--muted);font-size:12px;margin-top:12px}
 
 /* ADMIN PANEL */
 .admin-panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:20px 0;overflow:hidden}
@@ -306,6 +273,13 @@ main{padding-top:20px}
 
     <div class="auth-message" id="authMessage"></div>
     <div class="small-note">NOVA AI · Your personal AI assistant</div>
+
+    <!-- DESKTOP DOWNLOAD CARD -->
+    <div class="desktop-download-card">
+      <h3>✦ NOVA Desktop Assistant</h3>
+      <p>Bring NOVA to your Windows desktop with the official desktop application.</p>
+      <button id="openDesktopDownload">Explore NOVA Desktop →</button>
+    </div>
   </div>
 </section>
 
@@ -314,17 +288,14 @@ main{padding-top:20px}
     <div class="auth-logo">✦</div>
     <h2>Set up your NOVA profile</h2>
     <p class="auth-sub">Choose the username NOVA will use for you.</p>
-
     <div class="field">
       <label>NOVA username</label>
       <input id="profileUsername" maxlength="24" placeholder="Choose a username">
     </div>
-
     <div class="field">
       <label>Owner registration code (only if choosing Aras)</label>
       <input id="profileOwnerCode" type="password" placeholder="Leave empty unless you're Aras">
     </div>
-
     <button class="primary" id="profileBtn">Create profile</button>
     <div class="auth-message" id="profileMessage"></div>
   </div>
@@ -336,7 +307,6 @@ main{padding-top:20px}
     <div class="logo">✦</div>
     <div><h1>NOVA</h1><small>ARTIFICIAL INTELLIGENCE</small></div>
   </div>
-
   <div style="display:flex;align-items:center;gap:10px">
     <div class="status"><span class="dot"></span> ONLINE</div>
     <div class="header-avatar" id="headerAvatar">?</div>
@@ -356,28 +326,18 @@ main{padding-top:20px}
       <button class="clear" id="closeAdmin">Back to chat</button>
     </div>
   </div>
-
   <div class="admin-layout">
     <div class="admin-users">
       <div class="admin-section-title">NOVA USERS</div>
       <div id="adminUsers"><div class="admin-empty">Loading users...</div></div>
     </div>
-
     <div class="admin-chat">
       <div class="admin-chat-top">
         <strong id="adminSelectedName">Select a user</strong>
-        <label class="admin-mode">
-          <input type="checkbox" id="manualToggle" disabled>
-          Manual mode
-        </label>
+        <label class="admin-mode"><input type="checkbox" id="manualToggle" disabled> Manual mode</label>
       </div>
-
-      <div id="adminMessages">
-        <div class="admin-empty">Select a user to view their conversation.</div>
-      </div>
-
+      <div id="adminMessages"><div class="admin-empty">Select a user to view their conversation.</div></div>
       <div class="admin-status" id="adminStatus"></div>
-
       <div class="admin-compose">
         <textarea id="adminReplyInput" placeholder="Reply as NOVA..." rows="1" disabled></textarea>
         <button class="send" id="adminSend" disabled>↑</button>
@@ -400,19 +360,15 @@ main{padding-top:20px}
   <div id="messages"></div>
 </main>
 
-<div id="waitingNotice" class="hidden">
-  NOVA is currently in manual mode. Your message has been received and is waiting for a response.
-</div>
+<div id="waitingNotice" class="hidden">NOVA is currently in manual mode. Your message has been received and is waiting for a response.</div>
 
 <footer>
-  <div class="privacy-note">
-    Your conversations are stored to provide chat history and may be reviewed by the NOVA owner.
+  <div class="privacy-note">Your conversations are stored to provide chat history and may be reviewed by the NOVA owner.</div>
+  <div class="inputbox">
+    <textarea id="input" placeholder="Message NOVA..." rows="1"></textarea>
+    <button class="clear" id="openImageGenerator" title="Create an image">✦ Image</button>
+    <button class="send" id="send" title="Send">↑</button>
   </div>
- <div class="inputbox">
-  <textarea id="input" placeholder="Message NOVA..." rows="1"></textarea>
-  <button class="clear" id="openImageGenerator" title="Create an image">✦ Image</button>
-  <button class="send" id="send" title="Send">↑</button>
-</div>
   <div class="footnote">NOVA AI · Powered by Cloudflare Workers AI</div>
 </footer>
 </div>
@@ -424,7 +380,6 @@ main{padding-top:20px}
       <h2>Your profile</h2>
       <button class="profile-close" id="profileClose">✕</button>
     </div>
-
     <div class="profile-picture-area">
       <div class="profile-picture" id="profilePreview">?</div>
       <div class="profile-actions">
@@ -434,17 +389,14 @@ main{padding-top:20px}
       <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
       <div class="profile-help">PNG, JPG or WebP · Maximum 2 MB</div>
     </div>
-
     <div class="field">
       <label>Display name</label>
       <input id="displayNameInput" maxlength="32" placeholder="Your display name">
     </div>
-
     <div class="field">
       <label>Bio</label>
       <textarea id="bioInput" maxlength="160" placeholder="Tell people a little about yourself..."></textarea>
     </div>
-
     <button class="primary" id="profileSave">Save profile</button>
     <div class="auth-message" id="profileEditMessage"></div>
   </div>
@@ -457,21 +409,33 @@ main{padding-top:20px}
       <h2>✦ NOVA Image Creator</h2>
       <button class="profile-close" id="closeImageGenerator">✕</button>
     </div>
-
-    <textarea id="imagePrompt" maxlength="2048"
-      placeholder="Describe the image you want NOVA to create..."></textarea>
-
+    <textarea id="imagePrompt" maxlength="2048" placeholder="Describe the image you want NOVA to create..."></textarea>
     <button class="primary" id="generateImage">Generate image</button>
-
     <div class="image-status" id="imageStatus"></div>
-
     <div class="image-preview hidden" id="imagePreview">
       <img id="generatedImage" alt="Image generated by NOVA">
     </div>
-
     <div class="image-actions hidden" id="imageActions">
       <button class="clear" id="saveGeneratedImage">↓ Save image</button>
     </div>
+  </div>
+</div>
+
+<!-- DESKTOP DOWNLOAD MODAL -->
+<div id="desktopDownloadModal" class="desktop-modal hidden">
+  <div class="desktop-modal-card">
+    <div class="desktop-modal-icon">✦</div>
+    <h2>NOVA Desktop</h2>
+    <p>Your personal NOVA AI assistant, now available as a Windows desktop application.</p>
+    <div class="desktop-credit">
+      Created by the NOVA developer<br>
+      Thank you for supporting NOVA!
+    </div>
+    <a id="desktopDownloadLink" class="desktop-download-link" href="#">
+      ↓ Download NOVA Installer
+    </a>
+    <button class="clear desktop-close" id="closeDesktopDownload">Close</button>
+    <p id="desktopDownloadStatus"></p>
   </div>
 </div>
 
@@ -480,27 +444,57 @@ const API = "https://nova-ai.araskoseoglu36.workers.dev/";
 const SUPABASE_URL = "https://upzgbaoekgavwdzwmzus.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pyGEuNFr3nOKoO9_KJLVTg_ErtefYKw";
 
+/* DESKTOP DOWNLOAD CONFIGURATION
+   Replace the empty string with the real GitHub Release asset URL
+   after publishing and checking your installer.
+*/
+const NOVA_INSTALLER_URL = "https://github.com/Arask36/arask36.github.io/releases/download/v1.0.0/NOVA-Setup.exe";
+
 if (!window.supabase) {
   document.getElementById("authMessage").textContent =
     "Could not load the authentication library. Please refresh.";
   throw new Error("Supabase library failed to load.");
 }
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      storage: window.sessionStorage,
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    storage: window.sessionStorage,
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
   }
-);
+});
 
 const $ = id => document.getElementById(id);
 
+/* DESKTOP DOWNLOAD EVENTS */
+$("openDesktopDownload").addEventListener("click", () => {
+  $("desktopDownloadStatus").textContent = "";
+  $("desktopDownloadModal").classList.remove("hidden");
+});
+
+$("closeDesktopDownload").addEventListener("click", () => {
+  $("desktopDownloadModal").classList.add("hidden");
+});
+
+$("desktopDownloadModal").addEventListener("click", event => {
+  if (event.target === $("desktopDownloadModal")) {
+    $("desktopDownloadModal").classList.add("hidden");
+  }
+});
+
+$("desktopDownloadLink").addEventListener("click", event => {
+  if (!NOVA_INSTALLER_URL) {
+    event.preventDefault();
+    $("desktopDownloadStatus").textContent =
+      "The official installer download is coming soon.";
+    return;
+  }
+
+  $("desktopDownloadLink").href = NOVA_INSTALLER_URL;
+});
+
+/* EXISTING NOVA APPLICATION */
 let mode = "login";
 let session = null;
 let currentUser = null;
@@ -559,29 +553,18 @@ function editMessage(text, type = "") {
 
 function setMode(next) {
   mode = next;
-
   $("loginTab").classList.toggle("active", mode === "login");
   $("signupTab").classList.toggle("active", mode === "signup");
-
-  $("authTitle").textContent =
-    mode === "login" ? "Welcome to NOVA" : "Create your account";
-
-  $("authSubtitle").textContent =
-    mode === "login"
-      ? "Sign in to your personal AI assistant."
-      : "Create an account to start using NOVA.";
-
-  $("emailBtn").textContent =
-    mode === "login" ? "Sign in" : "Create account";
-
-  $("password").autocomplete =
-    mode === "login" ? "current-password" : "new-password";
-
+  $("authTitle").textContent = mode === "login" ? "Welcome to NOVA" : "Create your account";
+  $("authSubtitle").textContent = mode === "login"
+    ? "Sign in to your personal AI assistant."
+    : "Create an account to start using NOVA.";
+  $("emailBtn").textContent = mode === "login" ? "Sign in" : "Create account";
+  $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
   $("usernameField").classList.toggle("hidden", mode !== "signup");
   $("ownerField").classList.toggle("hidden", mode !== "signup");
   $("socialButtons").classList.toggle("hidden", mode === "signup");
   $("orDivider").classList.toggle("hidden", mode === "signup");
-
   message("");
 }
 
@@ -590,14 +573,10 @@ $("signupTab").addEventListener("click", () => setMode("signup"));
 
 async function socialLogin(provider) {
   message("Connecting to " + provider + "...");
-
   const { error } = await client.auth.signInWithOAuth({
     provider,
-    options: {
-      redirectTo: window.location.origin + window.location.pathname
-    }
+    options: { redirectTo: window.location.origin + window.location.pathname }
   });
-
   if (error) message(error.message, "error");
 }
 
@@ -622,15 +601,9 @@ async function emailAuthentication() {
       if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
         throw new Error("Username must be 3–24 characters and use letters, numbers or underscores.");
       }
+      if (password.length < 8) throw new Error("Password must contain at least 8 characters.");
 
-      if (password.length < 8) {
-        throw new Error("Password must contain at least 8 characters.");
-      }
-
-      const ownerCode = username.toLowerCase() === "aras"
-        ? $("ownerCode").value
-        : "";
-
+      const ownerCode = username.toLowerCase() === "aras" ? $("ownerCode").value : "";
       if (username.toLowerCase() === "aras" && !ownerCode) {
         throw new Error("Enter your private owner registration code.");
       }
@@ -644,15 +617,12 @@ async function emailAuthentication() {
       } else {
         message("Account created! Check your email to confirm your address, then sign in.", "success");
       }
-
     } else {
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
-
       session = data.session;
       await loadProfile();
     }
-
   } catch (error) {
     message(error.message || "Authentication failed.", "error");
   } finally {
@@ -664,27 +634,22 @@ $("emailBtn").addEventListener("click", emailAuthentication);
 
 async function createProfile(username, ownerCode) {
   profileMessage("Creating your profile...");
-
   const data = await apiPost("profile", { username, ownerCode });
-
   currentUser = data.user;
   await enterApp();
 }
 
 async function loadProfile() {
   if (!session) return;
-
   try {
     const data = await apiPost("me", {});
     currentUser = data.user;
     await enterApp();
-
   } catch (error) {
     if (error.message.includes("finish setting up")) {
       showProfileSetup();
       return;
     }
-
     showAuth();
     message(error.message, "error");
   }
@@ -705,14 +670,12 @@ $("profileBtn").addEventListener("click", async () => {
     profileMessage("Username must be 3–24 characters and use letters, numbers or underscores.", "error");
     return;
   }
-
   if (username.toLowerCase() === "aras" && !ownerCode) {
     profileMessage("Enter your private owner registration code.", "error");
     return;
   }
 
   $("profileBtn").disabled = true;
-
   try {
     await createProfile(username, ownerCode);
   } catch (error) {
@@ -739,7 +702,6 @@ function showAuth() {
 function updateHeaderProfile() {
   const displayName = currentUser?.display_name || currentUser?.username || "User";
   $("accountName").textContent = displayName;
-
   const avatar = $("headerAvatar");
   avatar.replaceChildren();
 
@@ -757,9 +719,7 @@ async function enterApp() {
   $("authScreen").classList.add("hidden");
   $("profileScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
-
   updateHeaderProfile();
-
   history = [];
   await loadChatHistory();
 
@@ -773,22 +733,18 @@ async function enterApp() {
   } catch {
     isAdmin = false;
   }
-
   startChatPolling();
 }
 
 async function logout() {
   if (busy) return;
-
   stopPolling();
   await client.auth.signOut();
-
   session = null;
   currentUser = null;
   history = [];
   isAdmin = false;
   adminOpen = false;
-
   showAuth();
   setMode("login");
   message("You have signed out.", "success");
@@ -798,11 +754,7 @@ $("logout").addEventListener("click", logout);
 
 function save() {
   if (!session) return;
-
-  localStorage.setItem(
-    "nova-history-" + session.user.id,
-    JSON.stringify(history)
-  );
+  localStorage.setItem("nova-history-" + session.user.id, JSON.stringify(history));
 }
 
 function render() {
@@ -812,7 +764,6 @@ function render() {
   history.forEach(msg => {
     const row = document.createElement("div");
     row.className = "message " + msg.role;
-
     const avatar = document.createElement("div");
     avatar.className = "avatar";
 
@@ -829,7 +780,6 @@ function render() {
 
     const content = document.createElement("div");
     content.className = "content";
-
     const name = document.createElement("div");
     name.className = "name";
     name.textContent = msg.role === "user"
@@ -839,7 +789,6 @@ function render() {
     const bubble = document.createElement("div");
     bubble.className = "bubble";
     bubble.textContent = msg.content;
-
     content.append(name, bubble);
     row.append(avatar, content);
     $("messages").append(row);
@@ -850,17 +799,11 @@ function render() {
 
 async function loadChatHistory() {
   if (!session) return;
-
   try {
     const data = await apiPost("chat/messages", {});
-    history = (data.messages || []).map(m => ({
-      role: m.role,
-      content: m.content
-    }));
-
+    history = (data.messages || []).map(m => ({ role: m.role, content: m.content }));
     render();
     $("waitingNotice").classList.toggle("hidden", !data.manual);
-
   } catch (error) {
     console.error("Could not load chat history:", error);
   }
@@ -868,7 +811,6 @@ async function loadChatHistory() {
 
 function startChatPolling() {
   stopPolling();
-
   chatPoller = setInterval(async () => {
     if (!session || adminOpen || busy) return;
     await loadChatHistory();
@@ -879,46 +821,35 @@ function showTyping() {
   const row = document.createElement("div");
   row.className = "message";
   row.id = "typing";
-
   const avatar = document.createElement("div");
   avatar.className = "avatar";
   avatar.textContent = "✦";
-
   const content = document.createElement("div");
   content.className = "content";
-
   const name = document.createElement("div");
   name.className = "name";
   name.textContent = "NOVA";
-
   const bubble = document.createElement("div");
   bubble.className = "typing";
   bubble.textContent = "Thinking...";
-
   content.append(name, bubble);
   row.append(avatar, content);
   $("messages").append(row);
-
   $("main").scrollTop = $("main").scrollHeight;
 }
 
 async function chat(text) {
   if (busy || !text.trim() || !session) return;
-
   busy = true;
   $("send").disabled = true;
   $("input").disabled = true;
-
   history.push({ role: "user", content: text.trim() });
   render();
   showTyping();
   save();
 
   try {
-    const data = await apiPost("", {
-      messages: history.slice(-20)
-    });
-
+    const data = await apiPost("", { messages: history.slice(-20) });
     $("typing")?.remove();
 
     if (data.manual) {
@@ -926,19 +857,13 @@ async function chat(text) {
       await loadChatHistory();
     } else {
       if (!data.reply) throw new Error("NOVA returned an empty response.");
-
       history.push({ role: "assistant", content: data.reply });
       $("waitingNotice").classList.add("hidden");
       save();
     }
-
   } catch (error) {
     $("typing")?.remove();
-
-    history.push({
-      role: "assistant",
-      content: "I couldn't connect properly. Error: " + error.message
-    });
+    history.push({ role: "assistant", content: "I couldn't connect properly. Error: " + error.message });
     save();
   }
 
@@ -952,31 +877,25 @@ async function chat(text) {
 function submit() {
   const text = $("input").value.trim();
   if (!text || busy) return;
-
   $("input").value = "";
   $("input").style.height = "43px";
   chat(text);
 }
 
 $("send").addEventListener("click", submit);
-
 $("input").addEventListener("input", () => {
   $("input").style.height = "43px";
-  $("input").style.height =
-    Math.min($("input").scrollHeight, 150) + "px";
+  $("input").style.height = Math.min($("input").scrollHeight, 150) + "px";
 });
-
 $("input").addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     submit();
   }
 });
-
 document.querySelectorAll("[data-prompt]").forEach(button => {
   button.addEventListener("click", () => chat(button.dataset.prompt));
 });
-
 $("clear").addEventListener("click", () => {
   if (busy) return;
   history = [];
@@ -985,11 +904,9 @@ $("clear").addEventListener("click", () => {
 });
 
 /* PROFILE EDITOR */
-
 function showProfilePreview(url) {
   const preview = $("profilePreview");
   preview.replaceChildren();
-
   if (url) {
     const img = document.createElement("img");
     img.src = url;
@@ -1003,25 +920,18 @@ function showProfilePreview(url) {
 
 function openProfileEditor() {
   if (!currentUser) return;
-
   selectedAvatarFile = null;
   removeAvatarRequested = false;
   $("avatarFile").value = "";
-
-  $("displayNameInput").value =
-    currentUser.display_name || currentUser.username || "";
-
+  $("displayNameInput").value = currentUser.display_name || currentUser.username || "";
   $("bioInput").value = currentUser.bio || "";
-
   showProfilePreview(currentUser.avatar_url || "");
   editMessage("");
-
   $("profileModal").classList.remove("hidden");
 }
 
 function closeProfileEditor() {
   $("profileModal").classList.add("hidden");
-
   if (avatarPreviewUrl) {
     URL.revokeObjectURL(avatarPreviewUrl);
     avatarPreviewUrl = null;
@@ -1030,39 +940,29 @@ function closeProfileEditor() {
 
 $("editProfile").addEventListener("click", openProfileEditor);
 $("profileClose").addEventListener("click", closeProfileEditor);
-
 $("profileModal").addEventListener("click", event => {
   if (event.target === $("profileModal")) closeProfileEditor();
 });
-
-$("chooseAvatar").addEventListener("click", () => {
-  $("avatarFile").click();
-});
+$("chooseAvatar").addEventListener("click", () => $("avatarFile").click());
 
 $("avatarFile").addEventListener("change", () => {
   const file = $("avatarFile").files[0];
   if (!file) return;
-
   const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
-
   if (!allowedTypes.includes(file.type)) {
     editMessage("Please choose a PNG, JPG or WebP image.", "error");
     $("avatarFile").value = "";
     return;
   }
-
   if (file.size > 2 * 1024 * 1024) {
     editMessage("Your picture must be 2 MB or smaller.", "error");
     $("avatarFile").value = "";
     return;
   }
-
   selectedAvatarFile = file;
   removeAvatarRequested = false;
-
   if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
   avatarPreviewUrl = URL.createObjectURL(file);
-
   showProfilePreview(avatarPreviewUrl);
   editMessage("Picture selected. Save your profile to upload it.", "success");
 });
@@ -1071,49 +971,30 @@ $("removeAvatar").addEventListener("click", () => {
   selectedAvatarFile = null;
   removeAvatarRequested = true;
   $("avatarFile").value = "";
-
   if (avatarPreviewUrl) {
     URL.revokeObjectURL(avatarPreviewUrl);
     avatarPreviewUrl = null;
   }
-
   showProfilePreview("");
   editMessage("Picture will be removed when you save.", "success");
 });
 
 async function uploadAvatar(file) {
-  const extension = file.type === "image/png"
-    ? "png"
-    : file.type === "image/jpeg"
-      ? "jpg"
-      : "webp";
-
-  const randomName = window.crypto?.randomUUID
-    ? crypto.randomUUID()
-    : Date.now() + "-" + Math.random().toString(36).slice(2);
-
+  const extension = file.type === "image/png" ? "png" : file.type === "image/jpeg" ? "jpg" : "webp";
+  const randomName = window.crypto?.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
   const path = `${session.user.id}/${randomName}.${extension}`;
-
-  const { error } = await client.storage
-    .from("nova-avatars")
-    .upload(path, file, {
-      contentType: file.type,
-      cacheControl: "3600",
-      upsert: false
-    });
-
+  const { error } = await client.storage.from("nova-avatars").upload(path, file, {
+    contentType: file.type,
+    cacheControl: "3600",
+    upsert: false
+  });
   if (error) throw error;
-
-  const { data } = client.storage
-    .from("nova-avatars")
-    .getPublicUrl(path);
-
+  const { data } = client.storage.from("nova-avatars").getPublicUrl(path);
   return data.publicUrl;
 }
 
 async function saveProfile() {
   if (!session || !currentUser) return;
-
   const displayName = $("displayNameInput").value.trim();
   const bio = $("bioInput").value.trim();
 
@@ -1121,12 +1002,10 @@ async function saveProfile() {
     editMessage("Please enter a display name.", "error");
     return;
   }
-
   if (displayName.length > 32) {
     editMessage("Display name must be 32 characters or fewer.", "error");
     return;
   }
-
   if (bio.length > 160) {
     editMessage("Bio must be 160 characters or fewer.", "error");
     return;
@@ -1137,7 +1016,6 @@ async function saveProfile() {
 
   try {
     let avatarUrl = currentUser.avatar_url || "";
-
     if (selectedAvatarFile) {
       editMessage("Uploading your picture...");
       avatarUrl = await uploadAvatar(selectedAvatarFile);
@@ -1145,48 +1023,31 @@ async function saveProfile() {
       avatarUrl = "";
     }
 
-    const data = await apiPost("profile/update", {
-      displayName,
-      bio,
-      avatarUrl
-    });
-
-    currentUser = data.user || {
-      ...currentUser,
-      display_name: displayName,
-      bio,
-      avatar_url: avatarUrl
-    };
-
+    const data = await apiPost("profile/update", { displayName, bio, avatarUrl });
+    currentUser = data.user || { ...currentUser, display_name: displayName, bio, avatar_url: avatarUrl };
     currentUser.display_name = currentUser.display_name || displayName;
     currentUser.bio = currentUser.bio ?? bio;
     currentUser.avatar_url = currentUser.avatar_url ?? avatarUrl;
-
     updateHeaderProfile();
     render();
-
     editMessage("Profile saved successfully!", "success");
 
     if (avatarPreviewUrl) {
       URL.revokeObjectURL(avatarPreviewUrl);
       avatarPreviewUrl = null;
     }
-
     selectedAvatarFile = null;
     removeAvatarRequested = false;
-
     setTimeout(closeProfileEditor, 800);
-
   } catch (error) {
     editMessage("Error: " + error.message, "error");
   } finally {
     $("profileSave").disabled = false;
   }
 }
-
 $("profileSave").addEventListener("click", saveProfile);
 
-/* NOVA IMAGE GENERATOR */
+/* IMAGE GENERATOR */
 let imageBusy = false;
 let generatedImageUrl = "";
 
@@ -1195,60 +1056,45 @@ $("openImageGenerator").addEventListener("click", () => {
   $("imageStatus").textContent = "";
   $("imagePrompt").focus();
 });
-
-$("closeImageGenerator").addEventListener("click", () => {
-  $("imageModal").classList.add("hidden");
-});
-
+$("closeImageGenerator").addEventListener("click", () => $("imageModal").classList.add("hidden"));
 $("imageModal").addEventListener("click", event => {
-  if (event.target === $("imageModal")) {
-    $("imageModal").classList.add("hidden");
-  }
+  if (event.target === $("imageModal")) $("imageModal").classList.add("hidden");
 });
 
 async function generateImage() {
   const prompt = $("imagePrompt").value.trim();
-
   if (!prompt) {
     $("imageStatus").textContent = "Please describe your image first.";
     return;
   }
-
   if (imageBusy) return;
 
   imageBusy = true;
   $("generateImage").disabled = true;
   $("imagePreview").classList.add("hidden");
   $("imageActions").classList.add("hidden");
-  $("imageStatus").textContent =
-    "NOVA is creating your image... This may take a little while.";
+  $("imageStatus").textContent = "NOVA is creating your image... This may take a little while.";
 
   try {
     const data = await apiPost("image", { prompt });
-
     if (!data.image || !data.image.startsWith("data:image/")) {
       throw new Error("NOVA returned an invalid image.");
     }
-
     generatedImageUrl = data.image;
     $("generatedImage").src = generatedImageUrl;
     $("imagePreview").classList.remove("hidden");
     $("imageActions").classList.remove("hidden");
     $("imageStatus").textContent = "Your image is ready!";
   } catch (error) {
-    $("imageStatus").textContent =
-      "Generation failed: " + error.message;
+    $("imageStatus").textContent = "Generation failed: " + error.message;
   } finally {
     imageBusy = false;
     $("generateImage").disabled = false;
   }
 }
-
 $("generateImage").addEventListener("click", generateImage);
-
 $("saveGeneratedImage").addEventListener("click", () => {
   if (!generatedImageUrl) return;
-
   const link = document.createElement("a");
   link.href = generatedImageUrl;
   link.download = "nova-generated-image.jpg";
@@ -1256,50 +1102,36 @@ $("saveGeneratedImage").addEventListener("click", () => {
 });
 
 /* ADMIN PANEL */
-
 function setAdminStatus(text) {
   $("adminStatus").textContent = text;
 }
 
 async function loadAdminUsers() {
   if (!isAdmin || !session) return;
-
   try {
     const data = await apiPost("admin/users", {});
     adminUsers = data.users || [];
-
     $("adminUsers").replaceChildren();
 
     if (!adminUsers.length) {
-      $("adminUsers").innerHTML =
-        '<div class="admin-empty">No users found.</div>';
+      $("adminUsers").innerHTML = '<div class="admin-empty">No users found.</div>';
       return;
     }
 
     adminUsers.forEach(user => {
       const button = document.createElement("button");
-      button.className = "admin-user" +
-        (selectedAdminUser === user.auth_user_id ? " selected" : "");
-
+      button.className = "admin-user" + (selectedAdminUser === user.auth_user_id ? " selected" : "");
       const name = document.createElement("strong");
       name.textContent = user.display_name || user.username;
-
       const preview = document.createElement("small");
       preview.textContent = user.last_message || "No messages yet";
-
       const modeLabel = document.createElement("small");
-      modeLabel.textContent = Number(user.manual_mode) === 1
-        ? "● Manual mode"
-        : "● AI mode";
-      modeLabel.style.color = Number(user.manual_mode) === 1
-        ? "#c3a6ff"
-        : "#77e7b0";
-
+      modeLabel.textContent = Number(user.manual_mode) === 1 ? "● Manual mode" : "● AI mode";
+      modeLabel.style.color = Number(user.manual_mode) === 1 ? "#c3a6ff" : "#77e7b0";
       button.append(name, preview, modeLabel);
       button.addEventListener("click", () => selectAdminUser(user));
       $("adminUsers").append(button);
     });
-
   } catch (error) {
     $("adminUsers").replaceChildren();
     const item = document.createElement("div");
@@ -1311,59 +1143,42 @@ async function loadAdminUsers() {
 
 async function selectAdminUser(user) {
   selectedAdminUser = user.auth_user_id;
-
-  $("adminSelectedName").textContent =
-    user.display_name || user.username;
-
+  $("adminSelectedName").textContent = user.display_name || user.username;
   $("manualToggle").disabled = false;
   $("manualToggle").checked = Number(user.manual_mode) === 1;
   $("adminReplyInput").disabled = false;
   $("adminSend").disabled = false;
-
   lastAdminMessageCount = -1;
-
   await loadAdminMessages();
   await loadAdminUsers();
 }
 
 async function loadAdminMessages() {
   if (!selectedAdminUser || !isAdmin) return;
-
   try {
-    const data = await apiPost("admin/messages", {
-      userId: selectedAdminUser
-    });
-
+    const data = await apiPost("admin/messages", { userId: selectedAdminUser });
     const messages = data.messages || [];
-
     if (messages.length === lastAdminMessageCount) return;
-
     lastAdminMessageCount = messages.length;
     const container = $("adminMessages");
     container.replaceChildren();
 
     if (!messages.length) {
-      container.innerHTML =
-        '<div class="admin-empty">This user has no messages yet.</div>';
+      container.innerHTML = '<div class="admin-empty">This user has no messages yet.</div>';
       return;
     }
 
     messages.forEach(msg => {
       const item = document.createElement("div");
       item.className = "admin-message " + msg.role;
-
       const label = document.createElement("small");
       label.textContent = msg.role === "user" ? "USER" : "NOVA";
-
       const content = document.createElement("div");
       content.textContent = msg.content;
-
       item.append(label, content);
       container.append(item);
     });
-
     container.scrollTop = container.scrollHeight;
-
   } catch (error) {
     setAdminStatus(error.message);
   }
@@ -1371,59 +1186,42 @@ async function loadAdminMessages() {
 
 $("manualToggle").addEventListener("change", async () => {
   if (!selectedAdminUser) return;
-
   $("manualToggle").disabled = true;
-
   try {
     const data = await apiPost("admin/mode", {
       userId: selectedAdminUser,
       manual: $("manualToggle").checked
     });
-
     $("manualToggle").checked = data.manual;
     setAdminStatus(data.manual
       ? "Manual mode enabled. NOVA AI is paused for this user."
       : "AI mode enabled. NOVA will answer this user again.");
-
     await loadAdminUsers();
-
   } catch (error) {
     $("manualToggle").checked = !$("manualToggle").checked;
     setAdminStatus("Error: " + error.message);
   }
-
   $("manualToggle").disabled = false;
 });
 
 async function sendAdminReply() {
   const content = $("adminReplyInput").value.trim();
-
   if (!selectedAdminUser || !content) return;
-
   $("adminSend").disabled = true;
-
   try {
-    await apiPost("admin/reply", {
-      userId: selectedAdminUser,
-      content
-    });
-
+    await apiPost("admin/reply", { userId: selectedAdminUser, content });
     $("adminReplyInput").value = "";
     setAdminStatus("Reply sent as NOVA.");
-
     lastAdminMessageCount = -1;
     await loadAdminMessages();
     await loadAdminUsers();
-
   } catch (error) {
     setAdminStatus("Error: " + error.message);
   }
-
   $("adminSend").disabled = false;
 }
 
 $("adminSend").addEventListener("click", sendAdminReply);
-
 $("adminReplyInput").addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
@@ -1433,27 +1231,20 @@ $("adminReplyInput").addEventListener("keydown", event => {
 
 async function openAdminPanel() {
   if (!isAdmin) return;
-
   adminOpen = true;
   $("main").classList.add("hidden");
   $("waitingNotice").classList.add("hidden");
   $("adminPanel").classList.remove("hidden");
-
   $("input").disabled = true;
   $("send").disabled = true;
-
   await loadAdminUsers();
 
   if (selectedAdminUser) {
-    const selected = adminUsers.find(
-      user => user.auth_user_id === selectedAdminUser
-    );
-
+    const selected = adminUsers.find(user => user.auth_user_id === selectedAdminUser);
     if (selected) await selectAdminUser(selected);
   }
 
   if (adminPoller) clearInterval(adminPoller);
-
   adminPoller = setInterval(async () => {
     if (!adminOpen) return;
     await loadAdminMessages();
@@ -1463,15 +1254,12 @@ async function openAdminPanel() {
 
 function closeAdminPanel() {
   adminOpen = false;
-
   if (adminPoller) clearInterval(adminPoller);
   adminPoller = null;
-
   $("adminPanel").classList.add("hidden");
   $("main").classList.remove("hidden");
   $("input").disabled = false;
   $("send").disabled = false;
-
   loadChatHistory();
 }
 
@@ -1483,15 +1271,12 @@ $("refreshAdmin").addEventListener("click", async () => {
 });
 
 /* AUTH SESSION RESTORATION */
-
 async function initialize() {
   const { data, error } = await client.auth.getSession();
-
   if (error || !data.session) {
     showAuth();
     return;
   }
-
   session = data.session;
   await loadProfile();
 }
@@ -1505,14 +1290,12 @@ client.auth.onAuthStateChange((event, newSession) => {
     showAuth();
     return;
   }
-
   if (event === "SIGNED_IN" && newSession) {
     session = newSession;
     setTimeout(() => {
       if (session) loadProfile();
     }, 0);
   }
-
   if (event === "TOKEN_REFRESHED" && newSession) {
     session = newSession;
   }
